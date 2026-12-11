@@ -1,4 +1,4 @@
-/* ====== EGYOS v4.1 — app.js (النسخة النهائية + الإضافات) ====== */
+/* ====== EGYOS v4.2 — app.js (بدون رياضة) ====== */
 
 const STORAGE_KEY = "egyos_daily_prices_v3";
 const THEME_KEY = "egyos_theme_v3";
@@ -75,7 +75,7 @@ const defaultMarketData = {
   ]
 };
 
-/* ===== الأخبار العامة ===== */
+/* ===== الأخبار العامة (بدون رياضة) ===== */
 const newsData = [
   { id: 1, category: "مصر", title: "مصر تطلق مبادرة وطنية جديدة لدعم الشباب وريادة الأعمال", content: "أعلنت الحكومة المصرية عن مبادرة وطنية جديدة تستهدف دعم أكثر من 100 ألف شاب في مجالات التكنولوجيا والصناعة، تشمل تمويلاً ميسراً وبرامج تدريبية متخصصة.", date: getRecentDate(0) },
   { id: 2, category: "اقتصاد", title: "البنك المركزي المصري يعلن عن استقرار في معدلات التضخم", content: "أكد البنك المركزي المصري في بيانه الأخير استقرار معدلات التضخم خلال الفترة الماضية، مع تحسن المؤشرات الاقتصادية وزيادة الاحتياطي الأجنبي.", date: getRecentDate(1) },
@@ -85,17 +85,7 @@ const newsData = [
   { id: 6, category: "محليات", title: "تطوير شامل لشبكة الطرق في القاهرة الكبرى", content: "بدأت وزارة النقل خطة تطوير شاملة لشبكة الطرق في القاهرة الكبرى، تشمل إنشاء محاور مرورية جديدة وتوسيع الطرق القائمة.", date: getRecentDate(5) }
 ];
 
-/* ===== الأخبار الرياضية ===== */
-const sportsNewsData = [
-  { id: 1, category: "الأهلي", title: "الأهلي يحقق فوزاً مهماً في قمة الدوري المصري", content: "حقق النادي الأهلي فوزاً مهماً على غريمه التقليدي في قمة الدوري المصري الممتاز، في مباراة شهدت أداءً قوياً من الفريقين.", date: getRecentDate(0) },
-  { id: 2, category: "الزمالك", title: "الزمالك يضم صفقة جديدة لتدعيم صفوفه", content: "أعلن نادي الزمالك عن ضم لاعب دولي جديد لصفوفه في فترة الانتقالات الحالية، في إطار خطة تدعيم الفريق للمنافسة على البطولات.", date: getRecentDate(1) },
-  { id: 3, category: "المنتخب", title: "منتخب مصر يستعد لتصفيات كأس العالم", content: "بدأ منتخب مصر الوطني معسكراً تدريبياً مغلقاً استعداداً لتصفيات كأس العالم، بمشاركة جميع اللاعبين المحترفين في الخارج.", date: getRecentDate(2) },
-  { id: 4, category: "الدوري المصري", title: "منافسة قوية على قمة ترتيب الدوري المصري", content: "شهدت الجولة الأخيرة من الدوري المصري منافسة قوية بين الأندية على المراكز الأولى، مع تقارب النقاط بين الأهلي والزمالك وبيراميدز.", date: getRecentDate(3) },
-  { id: 5, category: "عالمي", title: "ريال مدريد يحقق فوزاً كبيراً في دوري أبطال أوروبا", content: "حقق ريال مدريد الإسباني فوزاً كبيراً في دوري أبطال أوروبا، ليعزز موقفه في صدارة مجموعته ويتأهل رسمياً للدور المقبل.", date: getRecentDate(4) },
-  { id: 6, category: "الأهلي", title: "الأهلي يتأهل لنهائي دوري أبطال أفريقيا", content: "تأهل النادي الأهلي لنهائي دوري أبطال أفريقيا بعد فوزه في مباراة نصف النهائي، ليحافظ على آماله في التتويج باللقب القاري.", date: getRecentDate(5) }
-];
-
-/* ===== قائمة المواقع ===== */
+/* ===== قائمة المواقع (بدون رياضة) ===== */
 const egyosSites = [
   { name: "EGYOS Gold | أسعار الذهب", category: "أسواق ومعادن", desc: "أسعار أعيرة الذهب والجنيه الذهب والسبائك.", target: "gold", external: false },
   { name: "EGYOS FX | أسعار العملات", category: "بنوك وصرف", desc: "أسعار الدولار واليورو والريال مقابل الجنيه.", target: "currency", external: false },
@@ -105,8 +95,6 @@ const egyosSites = [
   { name: "EGYOS Energy | الوقود والطاقة", category: "طاقة وبترول", desc: "أسعار البنزين والسولار والبوتاجاز.", target: "fuel", external: false },
   { name: "EGYOS Fresh | الخضروات والفاكهة", category: "أسواق طازجة", desc: "أسعار الخضروات والفاكهة.", target: "veggies", external: false },
   { name: "EGYOS News | أخبارنا", category: "أخبار EGYOS", desc: "أخبار محلية مكتوبة من تحريرنا.", target: "news", external: false },
-  { name: "EGYOS Sports News | رياضة", category: "رياضة EGYOS", desc: "أخبار الرياضة من تحريرنا.", target: "sports-news", external: false },
-  { name: "EGYOS Sports | دليل الرياضة", category: "رياضة", desc: "دليل أفضل المواقع الرياضية.", target: "sports", external: false },
   { name: "EGYOS Tools | أدوات حصرية", category: "أدوات EGYOS", desc: "حاسبات ومحولات شغالة جوه الموقع.", target: "tools", external: false },
   { name: "EGYOS Gov | الخدمات الحكومية", category: "خدمات رسمية", desc: "روابط المنصات الحكومية الرسمية.", target: "gov", external: false },
   { name: "تواصل معنا", category: "دعم", desc: "راسلنا واقترح.", target: "contact", external: false },
@@ -207,13 +195,6 @@ function filterNews(cat, btn) {
   renderNewsGrid(filtered, "allNewsGrid");
 }
 
-function filterSports(cat, btn) {
-  document.querySelectorAll("#site-sports-news .filter-btn").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  const filtered = cat === "all" ? sportsNewsData : sportsNewsData.filter(n => n.category === cat);
-  renderNewsGrid(filtered, "allSportsNewsGrid");
-}
-
 /* ===== عرض المواقع ===== */
 function renderSites(list) {
   const grid = document.getElementById("sitesGrid");
@@ -231,18 +212,6 @@ function renderSites(list) {
   });
 }
 
-function renderSportsSites() {
-  const grid = document.getElementById("sportsSitesGrid");
-  const sports = egyosSites.filter(s => s.category.includes("رياض"));
-  grid.innerHTML = "";
-  sports.forEach(s => {
-    const card = document.createElement("div");
-    card.className = "site-card";
-    card.innerHTML = `<div><span class="site-tag">${s.category}</span><h4>${s.name}</h4><p>${s.desc}</p></div><button class="site-action" onclick="switchSite('${s.target}')">دخول ←</button>`;
-    grid.appendChild(card);
-  });
-}
-
 /* ===== التنقل ===== */
 function switchSite(siteKey) {
   document.querySelectorAll(".site-view").forEach(s => s.classList.remove("active"));
@@ -256,14 +225,12 @@ function switchSite(siteKey) {
   const titles = {
     home: { t: "EGYOS", s: "أسعار وأخبار وخدمات مصر" },
     news: { t: "أخبار EGYOS", s: "أخبار من تحريرنا" },
-    "sports-news": { t: "رياضة EGYOS", s: "أخبار الرياضة" },
     gold: { t: "EGYOS Gold", s: "أسعار الذهب" },
     currency: { t: "EGYOS FX", s: "أسعار العملات" },
     poultry: { t: "EGYOS Poultry", s: "بورصة الدواجن" },
     goods: { t: "EGYOS Market", s: "السلع" },
     fuel: { t: "EGYOS Energy", s: "الوقود" },
     veggies: { t: "EGYOS Fresh", s: "الخضروات" },
-    sports: { t: "EGYOS Sports", s: "دليل الرياضة" },
     tools: { t: "EGYOS Tools", s: "الأدوات" },
     gov: { t: "EGYOS Gov", s: "الخدمات الحكومية" },
     contact: { t: "تواصل معنا", s: "الدعم والاقتراحات" },
@@ -305,18 +272,18 @@ function updateClock() {
   el.textContent = `${String(cairo.getHours()).padStart(2,"0")}:${String(cairo.getMinutes()).padStart(2,"0")}:${String(cairo.getSeconds()).padStart(2,"0")}`;
 }
 
-/* ===== الإضافات (الطقس، التاريخ، الآية، اللعبة) ===== */
+/* ===== الإضافات ===== */
 function updateExtras() {
-  // 1. التاريخ الهجري
+  // التاريخ الهجري
   try {
     const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
     document.getElementById('hijriDate').textContent = hijri + " هـ";
   } catch(e) { document.getElementById('hijriDate').textContent = "غير متاح"; }
 
-  // 2. الطقس (بيانات تجريبية - نقدر نطورها بعدين)
+  // الطقس
   document.getElementById('weatherData').textContent = "القاهرة: 24° مشمس ☀️";
 
-  // 3. آية اليوم
+  // آية اليوم
   const verses = [
     "﴿ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾",
     "﴿ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ﴾",
@@ -336,10 +303,10 @@ function playGame(playerChoice) {
   if (playerChoice === aiChoice) result = "تعادل! 🤝";
   else if (
     (playerChoice === "حجر" && aiChoice === "مقص") ||
-    (playerChoice === "ورقş" && aiChoice === "حجر") ||
+    (playerChoice === "ورقة" && aiChoice === "حجر") ||
     (playerChoice === "مقص" && aiChoice === "ورقة")
   ) { result = "إنت كسبت! 🎉"; userScore++; }
-  else { result = "الكبير كسب! 💻"; aiScore++; }
+  else { result = "الكمبيوتر كسب! 💻"; aiScore++; }
   
   document.getElementById('gameResult').textContent = `إنت: ${playerChoice} | الكمبيوتر: ${aiChoice} → ${result} (${userScore} - ${aiScore})`;
 }
@@ -592,11 +559,8 @@ function renderAll() {
   renderGold(); renderCurrency(); renderPoultry(); renderGoods(); renderFuel(); renderVeggies();
   renderTicker();
   renderSites(egyosSites);
-  renderSportsSites();
   renderNewsGrid(newsData, "allNewsGrid");
   renderNewsGrid(newsData, "homeNewsGrid", 3);
-  renderNewsGrid(sportsNewsData, "allSportsNewsGrid");
-  renderNewsGrid(sportsNewsData, "homeSportsNewsGrid", 3);
   updateExtras();
   document.getElementById("lastUpdateBadge").textContent = "آخر تحديث: " + marketData.lastUpdated;
 }
@@ -649,5 +613,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  console.log("%c🇪🇬 EGYOS v4.1 — كل الإضافات جاهزة!", "color:#c99a3f;font-size:16px;font-weight:bold;");
+  console.log("%c🇪🇬 EGYOS v4.2 — من غير رياضة!", "color:#c99a3f;font-size:16px;font-weight:bold;");
 });
