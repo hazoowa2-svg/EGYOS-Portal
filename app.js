@@ -1,4 +1,4 @@
-/* ====== EGYOS v4.0 — app.js (النسخة الكاملة النهائية + الإضافات) ====== */
+/* ====== EGYOS v4.0 — app.js (النسخة النهائية) ====== */
 
 const STORAGE_KEY = "egyos_daily_prices_v3";
 const THEME_KEY = "egyos_theme_v3";
@@ -8,6 +8,9 @@ const VISIT_KEY = "egyos_visits_v3";
 const CONTACT_KEY = "egyos_contacts_v3";
 const ADMIN_PASS = "hazem2026"; // كلمة مرور المسؤول
 const SECRET_CODE = "00998877665544332211"; // الكود السري لفتح لوحة التحكم
+
+/* ===== متغيرات الكود السري ===== */
+let typedCode = "";
 
 /* ===== دالة توليد تاريخ حديث ===== */
 function getRecentDate(daysAgo) {
@@ -424,4 +427,204 @@ function convertCurrency() {
   const to = document.getElementById("convTo").value;
   const res = document.getElementById("convResult");
   if (isNaN(amount)) { res.textContent = "❌ مبلغ غير صحيح"; return; }
-  const final = (amount * currencyRates[
+  const final = (amount * currencyRates[from]) / currencyRates[to];
+  res.textContent = `${amount} ${from} = ${final.toFixed(2)} ${to}`;
+}
+
+function calcAge() {
+  const birth = document.getElementById("birthDate").value;
+  const res = document.getElementById("ageResult");
+  if (!birth) { res.textContent = "❌ اختر تاريخ ميلادك"; return; }
+  const b = new Date(birth), now = new Date();
+  let years = now.getFullYear() - b.getFullYear();
+  let months = now.getMonth() - b.getMonth();
+  let days = now.getDate() - b.getDate();
+  if (days < 0) { months--; days += 30; }
+  if (months < 0) { years--; months += 12; }
+  res.textContent = `عمرك: ${years} سنة و ${months} شهر و ${days} يوم 🎂`;
+}
+
+function convertUnit() {
+  const val = parseFloat(document.getElementById("unitValue").value);
+  const type = document.getElementById("unitType").value;
+  const res = document.getElementById("unitResult");
+  if (isNaN(val)) { res.textContent = "❌ قيمة غير صحيحة"; return; }
+  let out = "";
+  if (type === "km") out = `${val} كم = ${(val*1000).toFixed(2)} متر`;
+  else if (type === "kg") out = `${val} كجم = ${(val*1000).toFixed(2)} جرام`;
+  else if (type === "c") out = `${val}° مئوي = ${((val*9/5)+32).toFixed(2)}° فهرنهايت`;
+  else if (type === "m2") out = `${val} م² = ${(val*10.764).toFixed(2)} قدم²`;
+  else if (type === "l") out = `${val} لتر = ${(val*1000).toFixed(0)} مل`;
+  res.textContent = out;
+}
+
+function genPassword() {
+  const len = parseInt(document.getElementById("passLength").value) || 12;
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+  let pass = "";
+  for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+  document.getElementById("passResult").textContent = pass;
+}
+
+function calcZakat() {
+  const val = parseFloat(document.getElementById("zakatValue").value);
+  const res = document.getElementById("zakatResult");
+  if (isNaN(val) || val <= 0) { res.textContent = "❌ مبلغ غير صحيح"; return; }
+  res.textContent = `الزكاة = ${(val * 0.025).toFixed(2)} ج.م (2.5%)`;
+}
+
+function calcLoan() {
+  const amount = parseFloat(document.getElementById("loanAmount").value);
+  const months = parseInt(document.getElementById("loanMonths").value);
+  const rate = parseFloat(document.getElementById("loanRate").value);
+  const res = document.getElementById("loanResult");
+  if (isNaN(amount) || isNaN(months) || isNaN(rate) || months <= 0) {
+    res.textContent = "❌ بيانات غير صحيحة"; return;
+  }
+  const monthlyRate = rate / 100 / 12;
+  let monthly;
+  if (monthlyRate === 0) monthly = amount / months;
+  else monthly = (amount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+  res.textContent = `القسط الشهري ≈ ${monthly.toFixed(2)} ج.م — الإجمالي ≈ ${(monthly*months).toFixed(2)} ج.م`;
+}
+
+function calcNetSalary() {
+  const gross = parseFloat(document.getElementById("grossSalary").value);
+  const res = document.getElementById("salaryResult");
+  if (isNaN(gross) || gross <= 0) { res.textContent = "❌ راتب غير صحيح"; return; }
+  const insurance = gross * 0.11;
+  const tax = gross > 10000 ? (gross - 10000) * 0.1 : 0;
+  const net = gross - insurance - tax;
+  res.textContent = `التأمينات: ${insurance.toFixed(0)} | الضريبة: ${tax.toFixed(0)} | الصافي: ${net.toFixed(0)} ج.م`;
+}
+
+/* ===== التواصل (3 رسائل) ===== */
+function sendMessage() {
+  const name = document.getElementById("contactName").value.trim();
+  const email = document.getElementById("contactEmail").value.trim();
+  const msg = document.getElementById("contactMessage").value.trim();
+  const status = document.getElementById("contactStatus");
+  let sent = parseInt(localStorage.getItem(CONTACT_KEY) || "0");
+  if (sent >= 3) { status.textContent = "⚠️ وصلت للحد الأقصى (3 رسائل)."; status.style.color = "#c62828"; return; }
+  if (!name || !email || !msg) { status.textContent = "❌ املأ كل الحقول"; status.style.color = "#c62828"; return; }
+  sent++;
+  localStorage.setItem(CONTACT_KEY, sent);
+  const remaining = 3 - sent;
+  status.textContent = `✅ تم إرسال رسالتك! متبقي لك ${remaining} رسالة`;
+  status.style.color = "#2e7d32";
+  document.getElementById("contactName").value = "";
+  document.getElementById("contactEmail").value = "";
+  document.getElementById("contactMessage").value = "";
+  if (remaining === 0) {
+    setTimeout(() => { status.textContent = "⚠️ انتهت رسائلك الـ 3."; status.style.color = "#c62828"; }, 3000);
+  }
+}
+
+/* ===== لوحة المسؤول ===== */
+function adminLogin() {
+  const pass = document.getElementById("adminPass").value;
+  const status = document.getElementById("adminStatus");
+  if (pass === ADMIN_PASS) {
+    status.textContent = "✅ مرحباً بك يا حازم!";
+    status.style.color = "#2e7d32";
+    document.getElementById("adminData").style.display = "block";
+    const users = getUsers();
+    const tb = document.getElementById("adminUsersTable");
+    if (users.length === 0) {
+      tb.innerHTML = `<tr><td colspan="4" style="text-align:center;">لا يوجد مستخدمون بعد</td></tr>`;
+    } else {
+      tb.innerHTML = users.map((u, i) => `
+        <tr><td>${i+1}</td><td>${u.name}</td><td>${u.email}</td><td>${u.date}</td></tr>`).join("");
+    }
+  } else {
+    status.textContent = "❌ كلمة المرور غلط";
+    status.style.color = "#c62828";
+    document.getElementById("adminData").style.display = "none";
+  }
+}
+
+/* ===== أزرار عائمة ===== */
+function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+function handleScroll() {
+  const btn = document.getElementById("backToTop");
+  if (window.scrollY > 400) btn.classList.add("show");
+  else btn.classList.remove("show");
+}
+
+function closeModalOnBackdrop(e, id) {
+  if (e.target.id === id) document.getElementById(id).classList.remove("open");
+}
+
+function updateVisitors() {
+  let v = parseInt(localStorage.getItem(VISIT_KEY) || "0");
+  v++;
+  localStorage.setItem(VISIT_KEY, v);
+  document.getElementById("visitorCount").textContent = v.toLocaleString("ar-EG");
+}
+
+/* ===== الرسم الكامل ===== */
+function renderAll() {
+  renderGold(); renderCurrency(); renderPoultry(); renderGoods(); renderFuel(); renderVeggies();
+  renderTicker();
+  renderSites(egyosSites);
+  renderSportsSites();
+  renderNewsGrid(newsData, "allNewsGrid");
+  renderNewsGrid(newsData, "homeNewsGrid", 3);
+  renderNewsGrid(sportsNewsData, "allSportsNewsGrid");
+  renderNewsGrid(sportsNewsData, "homeSportsNewsGrid", 3);
+  document.getElementById("lastUpdateBadge").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+
+/* ===== التهيئة ===== */
+document.addEventListener("DOMContentLoaded", () => {
+  if (localStorage.getItem(THEME_KEY) === "dark") {
+    document.body.classList.add("dark-mode");
+    document.getElementById("themeToggle").textContent = "☀️";
+  }
+  renderAll();
+  updateClock();
+  setInterval(updateClock, 1000);
+  updateVisitors();
+  window.addEventListener("scroll", handleScroll);
+
+  const user = localStorage.getItem(USER_KEY);
+  if (user) {
+    document.getElementById("mandatoryAuth").style.display = "none";
+    document.getElementById("loginBtn").textContent = `👤 ${JSON.parse(user).name}`;
+  } else {
+    document.getElementById("mandatoryAuth").style.display = "grid";
+  }
+
+  const last = localStorage.getItem("egyos_last_site");
+  if (last && last !== "home" && document.getElementById(`site-${last}`)) {
+    switchSite(last);
+  }
+
+  setTimeout(() => {
+    if (user) showToast(`أهلاً بعودتك يا ${JSON.parse(user).name}! 🇪🇬`);
+  }, 1500);
+
+  document.addEventListener("keydown", (e) => {
+    // اختصار البحث
+    if ((e.ctrlKey || e.metaKey) && e.key === "k") { e.preventDefault(); document.getElementById("globalSearch").focus(); }
+    if (e.key === "Escape") {
+      document.getElementById("authModal").classList.remove("open");
+      document.getElementById("priceModal").classList.remove("open");
+    }
+    
+    // الكود السري لفتح لوحة المسؤول
+    if (e.key.length === 1 && !isNaN(e.key)) {
+      typedCode += e.key;
+      if (typedCode.length > SECRET_CODE.length) {
+        typedCode = typedCode.slice(-SECRET_CODE.length);
+      }
+      if (typedCode === SECRET_CODE) {
+        typedCode = "";
+        switchSite("admin");
+        showToast("🔐 أهلاً يا مسؤول EGYOS!");
+      }
+    }
+  });
+
+  console.log("%c🇪🇬 EGYOS v4.0 — الكود السري جاهز!", "color:#c99a3f;font-size:16px;font-weight:bold;");
+});
