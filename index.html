@@ -56,19 +56,17 @@
       </div>
     </div>
 
-    <!-- شريط التنقل -->
+    <!-- شريط التنقل (اتشال منه الرياضة) -->
     <nav class="sites-nav">
       <div class="container nav-scroll">
         <button class="nav-btn active" data-site="home" onclick="switchSite('home')">الرئيسية</button>
         <button class="nav-btn" data-site="news" onclick="switchSite('news')">أخبار EGYOS</button>
-        <button class="nav-btn" data-site="sports-news" onclick="switchSite('sports-news')">رياضة EGYOS</button>
         <button class="nav-btn" data-site="gold" onclick="switchSite('gold')">الذهب</button>
         <button class="nav-btn" data-site="currency" onclick="switchSite('currency')">العملات</button>
         <button class="nav-btn" data-site="poultry" onclick="switchSite('poultry')">الدواجن</button>
         <button class="nav-btn" data-site="goods" onclick="switchSite('goods')">السلع</button>
         <button class="nav-btn" data-site="fuel" onclick="switchSite('fuel')">الوقود</button>
         <button class="nav-btn" data-site="veggies" onclick="switchSite('veggies')">الخضروات</button>
-        <button class="nav-btn" data-site="sports" onclick="switchSite('sports')">دليل الرياضة</button>
         <button class="nav-btn" data-site="tools" onclick="switchSite('tools')">أدوات EGYOS</button>
         <button class="nav-btn" data-site="contact" onclick="switchSite('contact')">تواصل معنا</button>
         <button class="nav-btn" data-site="team" onclick="switchSite('team')">الفريق</button>
@@ -100,22 +98,18 @@
 
       <!-- ===== الإضافات الجديدة ===== -->
       <div class="extras-grid">
-        <!-- التاريخ الهجري -->
         <div class="extra-card">
           <h4>📅 التاريخ الهجري</h4>
           <p id="hijriDate">جاري التحميل...</p>
         </div>
-        <!-- الطقس -->
         <div class="extra-card">
           <h4>🌤️ حالة الطقس في القاهرة</h4>
           <p id="weatherData">جاري التحميل...</p>
         </div>
-        <!-- آية اليوم -->
         <div class="extra-card">
           <h4>📖 آية اليوم</h4>
           <p id="dailyVerse" style="font-style: italic;">جاري التحميل...</p>
         </div>
-        <!-- لعبة صغيرة -->
         <div class="extra-card">
           <h4>🎮 حجر ورقة مقص</h4>
           <div class="game-buttons">
@@ -126,20 +120,15 @@
           <p id="gameResult" style="margin-top:8px;">اختار عشان تلعب!</p>
         </div>
       </div>
-      <!-- ============================ -->
 
+      <!-- الأخبار -->
       <div class="section-header">
         <h3>📰 أحدث أخبار EGYOS</h3>
         <span onclick="switchSite('news')" style="cursor:pointer;color:var(--accent);">عرض الكل ←</span>
       </div>
       <div class="news-grid" id="homeNewsGrid"></div>
 
-      <div class="section-header" style="margin-top:32px;">
-        <h3>⚽ أحدث أخبار الرياضة</h3>
-        <span onclick="switchSite('sports-news')" style="cursor:pointer;color:var(--accent);">عرض الكل ←</span>
-      </div>
-      <div class="news-grid" id="homeSportsNewsGrid"></div>
-
+      <!-- المواقع -->
       <div class="section-header" style="margin-top:32px;">
         <h3>مواقع شبكة EGYOS المتخصصة</h3>
         <span id="sitesCount">عرض جميع المواقع</span>
@@ -147,7 +136,7 @@
       <div class="sites-grid" id="sitesGrid"></div>
     </section>
 
-    <!-- باقي الأقسام (الأخبار، الذهب، العملات، إلخ...) زي ما هي -->
+    <!-- ===== قسم أخبار EGYOS ===== -->
     <section id="site-news" class="site-view">
       <div class="view-header">
         <div><h2>📰 أخبار EGYOS | أخبار من تحريرنا</h2><p>أخبار محلية مكتوبة بأسلوب EGYOS، بتتحدث باستمرار</p></div>
@@ -163,22 +152,7 @@
       <div class="news-grid" id="allNewsGrid"></div>
     </section>
 
-    <section id="site-sports-news" class="site-view">
-      <div class="view-header">
-        <div><h2>⚽ رياضة EGYOS | أخبار الرياضة</h2><p>تغطية خاصة لأخبار الأهلي والزمالك والمنتخب والدوري المصري</p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="news-filter-bar">
-        <button class="filter-btn active" onclick="filterSports('all', this)">الكل</button>
-        <button class="filter-btn" onclick="filterSports('الأهلي', this)">الأهلي</button>
-        <button class="filter-btn" onclick="filterSports('الزمالك', this)">الزمالك</button>
-        <button class="filter-btn" onclick="filterSports('المنتخب', this)">المنتخب</button>
-        <button class="filter-btn" onclick="filterSports('الدوري المصري', this)">الدوري المصري</button>
-        <button class="filter-btn" onclick="filterSports('عالمي', this)">عالمي</button>
-      </div>
-      <div class="news-grid" id="allSportsNewsGrid"></div>
-    </section>
-
+    <!-- ===== الذهب ===== -->
     <section id="site-gold" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Gold | أسعار الذهب</h2><p id="goldUpdateNote"></p></div>
@@ -187,6 +161,7 @@
       <div class="table-card"><table><thead><tr><th>العيار / الوزن</th><th>شراء</th><th>بيع</th><th>الحالة</th></tr></thead><tbody id="goldTableBody"></tbody></table></div>
     </section>
 
+    <!-- ===== العملات ===== -->
     <section id="site-currency" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS FX | أسعار العملات</h2><p id="currencyUpdateNote"></p></div>
@@ -195,6 +170,7 @@
       <div class="table-card"><table><thead><tr><th>العملة</th><th>الرمز</th><th>شراء</th><th>بيع</th></tr></thead><tbody id="currencyTableBody"></tbody></table></div>
     </section>
 
+    <!-- ===== الدواجن ===== -->
     <section id="site-poultry" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Poultry | بورصة الدواجن</h2><p id="poultryUpdateNote"></p></div>
@@ -203,6 +179,7 @@
       <div class="table-card"><table><thead><tr><th>الصنف</th><th>المزرعة/الجملة</th><th>المستهلك</th><th>الوحدة</th></tr></thead><tbody id="poultryTableBody"></tbody></table></div>
     </section>
 
+    <!-- ===== السلع ===== -->
     <section id="site-goods" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Market | السلع ومواد البناء</h2><p id="goodsUpdateNote"></p></div>
@@ -211,6 +188,7 @@
       <div class="table-card"><table><thead><tr><th>السلعة</th><th>السعر</th><th>الوحدة</th><th>التصنيف</th></tr></thead><tbody id="goodsTableBody"></tbody></table></div>
     </section>
 
+    <!-- ===== الوقود ===== -->
     <section id="site-fuel" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Energy | الوقود والطاقة</h2><p id="fuelUpdateNote"></p></div>
@@ -219,6 +197,7 @@
       <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="fuelTableBody"></tbody></table></div>
     </section>
 
+    <!-- ===== الخضروات ===== -->
     <section id="site-veggies" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Fresh | الخضروات والفاكهة</h2><p id="veggiesUpdateNote"></p></div>
@@ -227,14 +206,7 @@
       <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th><th>الحالة</th></tr></thead><tbody id="veggiesTableBody"></tbody></table></div>
     </section>
 
-    <section id="site-sports" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Sports | دليل مواقع الرياضة</h2><p>أفضل المواقع الرياضية العربية والعالمية</p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="sites-grid" id="sportsSitesGrid"></div>
-    </section>
-
+    <!-- ===== أدوات EGYOS ===== -->
     <section id="site-tools" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Tools | أدوات حصرية</h2><p>أدوات شغالة جوه الموقع باسم EGYOS — كلها من برمجتنا</p></div>
@@ -323,6 +295,7 @@
       </div>
     </section>
 
+    <!-- ===== تواصل معنا ===== -->
     <section id="site-contact" class="site-view">
       <div class="view-header">
         <div><h2>📬 تواصل معنا</h2><p>عندك استفسار أو اقتراح؟ ابعتلنا وهنرد عليك في أقرب وقت.</p></div>
@@ -363,6 +336,7 @@
       </div>
     </section>
 
+    <!-- ===== الفريق ===== -->
     <section id="site-team" class="site-view">
       <div class="view-header">
         <div><h2>فريق EGYOS</h2><p>الناس اللي بتشتغل على المشروع</p></div>
