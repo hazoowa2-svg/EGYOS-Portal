@@ -1,4 +1,4 @@
-/* ====== EGYOS v4.0 — app.js (النسخة النهائية) ====== */
+/* ====== EGYOS v4.1 — app.js (النسخة النهائية + الإضافات) ====== */
 
 const STORAGE_KEY = "egyos_daily_prices_v3";
 const THEME_KEY = "egyos_theme_v3";
@@ -7,9 +7,8 @@ const USERS_LIST_KEY = "egyos_users_list_v3";
 const VISIT_KEY = "egyos_visits_v3";
 const CONTACT_KEY = "egyos_contacts_v3";
 const ADMIN_PASS = "hazem2026"; // كلمة مرور المسؤول
-const SECRET_CODE = "00998877665544332211"; // الكود السري لفتح لوحة التحكم
+const SECRET_CODE = "00998877665544332211"; // الكود السري
 
-/* ===== متغيرات الكود السري ===== */
 let typedCode = "";
 
 /* ===== دالة توليد تاريخ حديث ===== */
@@ -306,6 +305,45 @@ function updateClock() {
   el.textContent = `${String(cairo.getHours()).padStart(2,"0")}:${String(cairo.getMinutes()).padStart(2,"0")}:${String(cairo.getSeconds()).padStart(2,"0")}`;
 }
 
+/* ===== الإضافات (الطقس، التاريخ، الآية، اللعبة) ===== */
+function updateExtras() {
+  // 1. التاريخ الهجري
+  try {
+    const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+    document.getElementById('hijriDate').textContent = hijri + " هـ";
+  } catch(e) { document.getElementById('hijriDate').textContent = "غير متاح"; }
+
+  // 2. الطقس (بيانات تجريبية - نقدر نطورها بعدين)
+  document.getElementById('weatherData').textContent = "القاهرة: 24° مشمس ☀️";
+
+  // 3. آية اليوم
+  const verses = [
+    "﴿ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾",
+    "﴿ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ﴾",
+    "﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾",
+    "﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾"
+  ];
+  document.getElementById('dailyVerse').textContent = verses[Math.floor(Math.random() * verses.length)];
+}
+
+let userScore = 0;
+let aiScore = 0;
+function playGame(playerChoice) {
+  const choices = ["حجر", "ورقة", "مقص"];
+  const aiChoice = choices[Math.floor(Math.random() * 3)];
+  let result = "";
+  
+  if (playerChoice === aiChoice) result = "تعادل! 🤝";
+  else if (
+    (playerChoice === "حجر" && aiChoice === "مقص") ||
+    (playerChoice === "ورقş" && aiChoice === "حجر") ||
+    (playerChoice === "مقص" && aiChoice === "ورقة")
+  ) { result = "إنت كسبت! 🎉"; userScore++; }
+  else { result = "الكبير كسب! 💻"; aiScore++; }
+  
+  document.getElementById('gameResult').textContent = `إنت: ${playerChoice} | الكمبيوتر: ${aiChoice} → ${result} (${userScore} - ${aiScore})`;
+}
+
 /* ===== التسجيل الإجباري ===== */
 function mandatoryLogin() {
   const name = document.getElementById("mandName").value.trim();
@@ -313,26 +351,13 @@ function mandatoryLogin() {
   const pass = document.getElementById("mandPassword").value;
   const msg = document.getElementById("mandMessage");
 
-  if (!name || !email || !pass) {
-    msg.textContent = "❌ املأ كل الحقول";
-    msg.style.color = "#c62828";
-    return;
-  }
-  if (!email.includes("@")) {
-    msg.textContent = "❌ بريد إلكتروني غير صالح";
-    msg.style.color = "#c62828";
-    return;
-  }
-  if (pass.length < 4) {
-    msg.textContent = "❌ كلمة المرور 4 أحرف على الأقل";
-    msg.style.color = "#c62828";
-    return;
-  }
+  if (!name || !email || !pass) { msg.textContent = "❌ املأ كل الحقول"; msg.style.color = "#c62828"; return; }
+  if (!email.includes("@")) { msg.textContent = "❌ بريد إلكتروني غير صالح"; msg.style.color = "#c62828"; return; }
+  if (pass.length < 4) { msg.textContent = "❌ كلمة المرور 4 أحرف على الأقل"; msg.style.color = "#c62828"; return; }
 
   const users = getUsers();
   users.push({ name, email, date: new Date().toLocaleString("ar-EG") });
   saveUsers(users);
-
   localStorage.setItem(USER_KEY, JSON.stringify({ name, email, date: new Date().toISOString() }));
 
   msg.textContent = `✅ أهلاً ${name}! جاري الدخول...`;
@@ -572,6 +597,7 @@ function renderAll() {
   renderNewsGrid(newsData, "homeNewsGrid", 3);
   renderNewsGrid(sportsNewsData, "allSportsNewsGrid");
   renderNewsGrid(sportsNewsData, "homeSportsNewsGrid", 3);
+  updateExtras();
   document.getElementById("lastUpdateBadge").textContent = "آخر تحديث: " + marketData.lastUpdated;
 }
 
@@ -605,19 +631,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }, 1500);
 
   document.addEventListener("keydown", (e) => {
-    // اختصار البحث
     if ((e.ctrlKey || e.metaKey) && e.key === "k") { e.preventDefault(); document.getElementById("globalSearch").focus(); }
     if (e.key === "Escape") {
       document.getElementById("authModal").classList.remove("open");
       document.getElementById("priceModal").classList.remove("open");
     }
     
-    // الكود السري لفتح لوحة المسؤول
+    // الكود السري
     if (e.key.length === 1 && !isNaN(e.key)) {
       typedCode += e.key;
-      if (typedCode.length > SECRET_CODE.length) {
-        typedCode = typedCode.slice(-SECRET_CODE.length);
-      }
+      if (typedCode.length > SECRET_CODE.length) typedCode = typedCode.slice(-SECRET_CODE.length);
       if (typedCode === SECRET_CODE) {
         typedCode = "";
         switchSite("admin");
@@ -626,5 +649,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  console.log("%c🇪🇬 EGYOS v4.0 — الكود السري جاهز!", "color:#c99a3f;font-size:16px;font-weight:bold;");
+  console.log("%c🇪🇬 EGYOS v4.1 — كل الإضافات جاهزة!", "color:#c99a3f;font-size:16px;font-weight:bold;");
 });
