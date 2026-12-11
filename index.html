@@ -15,7 +15,7 @@
     <span>🇪🇬 اللهم ارحم شهداء مصر وشهداء الطريق الدائري وكل شهداء الوطن 🇪🇬</span>
   </div>
 
-  <!-- ===== نافذة التسجيل الإجباري (تظهر أول ما تدخل) ===== -->
+  <!-- ===== نافذة التسجيل الإجباري ===== -->
   <div id="mandatoryAuth" class="mandatory-overlay">
     <div class="mandatory-box">
       <div class="brand" style="justify-content:center;margin-bottom:16px;">
@@ -34,7 +34,7 @@
     </div>
   </div>
 
-  <!-- ===== الهيدر الرئيسي ===== -->
+  <!-- ===== الهيدر ===== -->
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand" onclick="switchSite('home')">
@@ -72,7 +72,7 @@
         <button class="nav-btn" data-site="tools" onclick="switchSite('tools')">أدوات EGYOS</button>
         <button class="nav-btn" data-site="contact" onclick="switchSite('contact')">تواصل معنا</button>
         <button class="nav-btn" data-site="team" onclick="switchSite('team')">الفريق</button>
-        <button class="nav-btn" data-site="admin" onclick="switchSite('admin')" style="background:#b91c1c;">لوحة المسؤول</button>
+        <!-- تم إخفاء زرار لوحة المسؤول من هنا -->
       </div>
     </nav>
   </header>
@@ -214,14 +214,13 @@
       <div class="sites-grid" id="sportsSitesGrid"></div>
     </section>
 
-    <!-- ===== أدوات EGYOS (موسعة) ===== -->
+    <!-- ===== أدوات EGYOS ===== -->
     <section id="site-tools" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Tools | أدوات حصرية</h2><p>أدوات شغالة جوه الموقع باسم EGYOS — كلها من برمجتنا</p></div>
         <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
       </div>
       <div class="tools-grid">
-
         <div class="tool-card">
           <h4>💱 حاسبة تحويل العملات</h4>
           <input type="number" id="convAmount" placeholder="المبلغ" value="100" />
@@ -297,7 +296,6 @@
           <button class="site-action" onclick="calcNetSalary()">احسب الصافي</button>
           <p id="salaryResult" class="tool-result">النتيجة هتظهر هنا</p>
         </div>
-
       </div>
       <div class="coming-soon-box">
         <h3>✨ انتظروا المزيد قريباً...</h3>
@@ -305,7 +303,7 @@
       </div>
     </section>
 
-    <!-- ===== تواصل معنا (رد 3 مرات) ===== -->
+    <!-- ===== تواصل معنا ===== -->
     <section id="site-contact" class="site-view">
       <div class="view-header">
         <div><h2>📬 تواصل معنا</h2><p>عندك استفسار أو اقتراح؟ ابعتلنا وهنرد عليك في أقرب وقت.</p></div>
@@ -329,7 +327,7 @@
       </div>
     </section>
 
-    <!-- ===== لوحة تحكم المسؤول ===== -->
+    <!-- ===== لوحة تحكم المسؤول (مخفية) ===== -->
     <section id="site-admin" class="site-view">
       <div class="view-header">
         <div><h2>🔐 لوحة تحكم المسؤول</h2><p>سجل الدخول عشان تشوف مين زار الموقع</p></div>
