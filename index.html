@@ -9,31 +9,19 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇪🇬</text></svg>" />
 </head>
 <body class="light-mode">
-
+  <!-- ===== شاشة إيقاف الموقع (وضع الصيانة) ===== -->
+  <div id="maintenanceScreen" class="maintenance-overlay" style="display: none;">
+    <div class="maintenance-box">
+      <h1>🛠️ الموقع تحت الصيانة</h1>
+      <p>نعمل حالياً على تحديثات مهمة لجعل تجربتك أفضل. سنعود قريباً جداً!</p>
+      <p style="font-size: 0.9rem; color: var(--muted); margin-top: 10px;">EGYOS — أكبر مجلة أسعار في مصر 🇪🇬</p>
+    </div>
+  </div>
   <!-- ===== شريط الشهداء ===== -->
   <div class="martyrs-bar">
     <span>🇪🇬 اللهم ارحم شهداء مصر وشهداء الطريق الدائري وكل شهداء الوطن 🇪🇬</span>
   </div>
-
-  <!-- ===== نافذة التسجيل الإجباري ===== -->
-  <div id="mandatoryAuth" class="mandatory-overlay">
-    <div class="mandatory-box">
-      <div class="brand" style="justify-content:center;margin-bottom:16px;">
-        <span class="brand-badge">EG</span>
-        <div><h1>EGYOS</h1><p>أكبر مجلة أسعار في مصر</p></div>
-      </div>
-      <h2 style="text-align:center;margin-bottom:8px;">أهلاً بيك! 👋</h2>
-      <p style="text-align:center;color:var(--muted);margin-bottom:20px;">سجل بياناتك الأول عشان تدخل الموقع وتستمتع بكل الخدمات.</p>
-      <div class="form-grid">
-        <label>الاسم <input type="text" id="mandName" placeholder="اسمك" /></label>
-        <label>البريد الإلكتروني <input type="email" id="mandEmail" placeholder="example@mail.com" /></label>
-        <label>كلمة المرور <input type="password" id="mandPassword" placeholder="••••••••" /></label>
-      </div>
-      <button class="site-action" onclick="mandatoryLogin()" style="margin-top:12px;">دخول الموقع</button>
-      <p id="mandMessage" class="tool-result" style="margin-top:12px;"></p>
-    </div>
-  </div>
-
+  
   <!-- ===== الهيدر ===== -->
   <header class="topbar">
     <div class="container topbar-inner">
@@ -87,6 +75,16 @@
 
     <!-- ===== الصفحة الرئيسية ===== -->
     <section id="site-home" class="site-view active">
+            <!-- ===== شريط الأخبار المتحرك ===== -->
+      <div class="news-marquee-container" id="marqueeContainer" style="display: none;">
+        <div class="news-marquee" id="marqueeText">أهلاً بكم في EGYOS — أكبر مجلة أسعار في مصر</div>
+      </div>
+
+      <!-- ===== عداد الزوار ===== -->
+      <div class="visitor-counter-box">
+        <span>👁️ عدد الزوار: </span>
+        <strong id="visitorCountHome">0</strong>
+      </div>
       <div class="hero-banner">
         <div>
           <div class="hero-meta">
