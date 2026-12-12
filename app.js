@@ -1,4 +1,4 @@
-/* ====== EGYOS v10.0 — app.js (النسخة النهائية الكاملة) ====== */
+/* ====== EGYOS v11.0 — app.js (النسخة النهائية الكاملة) ====== */
 
 const STORAGE_KEY = "egyos_mega_data_v10";
 const THEME_KEY = "egyos_theme_v3";
@@ -583,13 +583,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "k") { e.preventDefault(); document.getElementById("globalSearch")?.focus(); }
-      if (e.key.length === 1 && !isNaN(e.key)) {
+    if (e.key === "Escape") {
+      document.getElementById("authModal")?.classList.remove("open");
+    }
+    
+    // الكود السري
+    if (e.key.length === 1 && !isNaN(e.key)) {
       typedCode += e.key;
       if (typedCode.length > SECRET_CODE.length) typedCode = typedCode.slice(-SECRET_CODE.length);
       if (typedCode === SECRET_CODE) {
         typedCode = "";
         
-        // السطر الجديد: إخفاء شاشة الصيانة
+        // إخفاء شاشة الصيانة عشان المسؤول يدخل
         const maintScreen = document.getElementById("maintenanceScreen");
         if (maintScreen) maintScreen.style.display = "none";
         
@@ -599,5 +604,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  console.log("%c🇪🇬 EGYOS v10.0 — جاهز!", "color:#d4af37;font-size:16px;font-weight:bold;");
+  console.log("%c🇪🇬 EGYOS v11.0 — جاهز!", "color:#d4af37;font-size:16px;font-weight:bold;");
 });
