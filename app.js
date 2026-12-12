@@ -583,14 +583,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "k") { e.preventDefault(); document.getElementById("globalSearch")?.focus(); }
-    if (e.key === "Escape") {
-      document.getElementById("authModal")?.classList.remove("open");
-    }
-    if (e.key.length === 1 && !isNaN(e.key)) {
+      if (e.key.length === 1 && !isNaN(e.key)) {
       typedCode += e.key;
       if (typedCode.length > SECRET_CODE.length) typedCode = typedCode.slice(-SECRET_CODE.length);
       if (typedCode === SECRET_CODE) {
         typedCode = "";
+        
+        // السطر الجديد: إخفاء شاشة الصيانة
+        const maintScreen = document.getElementById("maintenanceScreen");
+        if (maintScreen) maintScreen.style.display = "none";
+        
         switchSite("admin");
         showToast("🔐 أهلاً يا مسؤول EGYOS!");
       }
