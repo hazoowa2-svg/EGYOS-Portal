@@ -1,4 +1,4 @@
-/* ====== EGYOS — بيانات العملات (coins.js) ====== */
+/* ====== EGYOS — بيانات العملات (coins.js) — تحديث تلقائي ====== */
 
 const coinsData = [
   { name: "الدولار الأمريكي", code: "USD", country: "الولايات المتحدة الأمريكية", priceEGP: "54.32" },
@@ -50,3 +50,37 @@ const coinsData = [
   { name: "الدينار الأردني", code: "JOD", country: "الأردن", priceEGP: "70.00" },
   { name: "الشلن الكيني", code: "KES", country: "كينيا", priceEGP: "0.38" }
 ];
+
+// دالة تحديث أسعار العملات تلقائياً من الإنترنت
+async function updateLiveCoins() {
+  try {
+    // بنجيب سعر الجنيه المصري مقابل كل عملات العالم
+    const response = await fetch('https://er-api.com');
+    const data = await response.json();
+
+    if (data && data.rates) {
+      coinsData.forEach(coin => {
+        if (coin.code === "EGP") {
+          coin.priceEGP = "1.00";
+        } else if (data.rates[coin.code]) {
+          // المعادلة: 1 ÷ سعر العملة مقابل الجنيه = سعرها بالجنيه المصري
+          const rateInEGP = 1 / data.rates[coin.code];
+          // لو العملة كسور صغيرة (زي الين أو الوون) بنعرض 4 أرقام عشرية، غير كده رقمين
+          coin.priceEGP = rateInEGP < 1 ? rateInEGP.toFixed(4) : rateInEGP.toFixed(2);
+        }
+      });
+
+      // حفظ السعر المحدث للدولار عشان نستخدمه في حساب الذهب تلقائياً
+      window.liveUsdToEgp = 1 / data.rates.USD;
+
+      // تنبيه لباقي الموقع إن الأسعار اتحدثت عشان يعيد رسم الجدول
+      window.dispatchEvent(new Event('pricesUpdated'));
+      console.log("✅ تم تحديث أسعار 48 عملة تلقائياً!");
+    }
+  } catch (error) {
+    console.warn("⚠️ تعذر التحديث التلقائي للعملات، تم عرض الأسعار المحفوظة:", error);
+  }
+}
+
+// تشغيل التحديث فوراً أول ما الملف يتحمل
+updateLiveCoins();
