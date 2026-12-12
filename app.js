@@ -1,6 +1,6 @@
-/* ====== EGYOS v4.2 — app.js (بدون رياضة) ====== */
+/* ====== EGYOS v5.0 — app.js (أساس مجلة الأسعار) ====== */
 
-const STORAGE_KEY = "egyos_daily_prices_v3";
+const STORAGE_KEY = "egyos_prices_v5";
 const THEME_KEY = "egyos_theme_v3";
 const USER_KEY = "egyos_user_v3";
 const USERS_LIST_KEY = "egyos_users_list_v3";
@@ -20,17 +20,21 @@ function getRecentDate(daysAgo) {
   return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
 }
 
-/* ===== بيانات الأسعار ===== */
+/* ===== البيانات الأساسية للـ 10 أقسام ===== */
 const defaultMarketData = {
   lastUpdated: "التحديث اليومي",
+  
+  // 1. الذهب والفضة
   gold: [
-    { name: "عيار 24", buy: "4,295 ج.م", sell: "4,320 ج.م", status: "up", statusText: "مرتفع" },
-    { name: "عيار 21 (الأكثر تداولاً)", buy: "3,760 ج.م", sell: "3,780 ج.م", status: "up", statusText: "مرتفع" },
-    { name: "عيار 18", buy: "3,222 ج.م", sell: "3,240 ج.م", status: "stable", statusText: "مستقر" },
-    { name: "عيار 14", buy: "2,506 ج.م", sell: "2,520 ج.م", status: "stable", statusText: "مستقر" },
-    { name: "الجنيه الذهب (8 جرام عيار 21)", buy: "30,080 ج.م", sell: "30,240 ج.م", status: "up", statusText: "مرتفع" },
-    { name: "سبيكة ذهب 10 جرام (عيار 24)", buy: "42,950 ج.م", sell: "43,200 ج.م", status: "up", statusText: "مرتفع" }
+    { name: "ذهب عيار 24", buy: "4,295 ج.م", sell: "4,320 ج.م", status: "up", statusText: "مرتفع" },
+    { name: "ذهب عيار 21", buy: "3,760 ج.م", sell: "3,780 ج.م", status: "up", statusText: "مرتفع" },
+    { name: "ذهب عيار 18", buy: "3,222 ج.م", sell: "3,240 ج.م", status: "stable", statusText: "مستقر" },
+    { name: "ذهب عيار 14", buy: "2,506 ج.م", sell: "2,520 ج.م", status: "stable", statusText: "مستقر" },
+    { name: "الجنيه الذهب (8 جرام)", buy: "30,080 ج.م", sell: "30,240 ج.م", status: "up", statusText: "مرتفع" },
+    { name: "فضة عيار 925", buy: "40 ج.م", sell: "42 ج.م", status: "stable", statusText: "مستقر" }
   ],
+
+  // 2. العملات
   currency: [
     { name: "الدولار الأمريكي", code: "USD", buy: "49.55 ج.م", sell: "49.65 ج.م" },
     { name: "اليورو الأوروبي", code: "EUR", buy: "52.10 ج.م", sell: "52.35 ج.م" },
@@ -39,64 +43,114 @@ const defaultMarketData = {
     { name: "الدرهم الإماراتي", code: "AED", buy: "13.48 ج.م", sell: "13.52 ج.م" },
     { name: "الدينار الكويتي", code: "KWD", buy: "160.80 ج.م", sell: "161.40 ج.م" }
   ],
+
+  // 3. الدواجن والبيض (أكثر من 20 نوع)
   poultry: [
-    { name: "الفراخ البيضاء", farm: "78 ج.م", consumer: "86 - 90 ج.م", unit: "كيلو" },
-    { name: "الفراخ الساسو", farm: "92 ج.م", consumer: "100 - 105 ج.م", unit: "كيلو" },
-    { name: "الفراخ البلدي", farm: "115 ج.م", consumer: "125 - 130 ج.م", unit: "كيلو" },
-    { name: "البانيه", farm: "—", consumer: "185 - 195 ج.م", unit: "كيلو" },
-    { name: "كرتونة البيض الأبيض", farm: "148 ج.م", consumer: "158 ج.م", unit: "30 بيضة" },
-    { name: "كرتونة البيض الأحمر", farm: "152 ج.م", consumer: "162 ج.م", unit: "30 بيضة" },
-    { name: "كرتونة البيض البلدي", farm: "160 ج.م", consumer: "170 ج.م", unit: "30 بيضة" }
+    { name: "فراخ بيضاء", farm: "78 ج.م", consumer: "86 - 90 ج.م", unit: "كيلو" },
+    { name: "فراخ ساسو", farm: "92 ج.م", consumer: "100 - 105 ج.م", unit: "كيلو" },
+    { name: "فراخ بلدي", farm: "115 ج.م", consumer: "125 - 130 ج.م", unit: "كيلو" },
+    { name: "فراخ رومي", farm: "95 ج.م", consumer: "110 ج.م", unit: "كيلو" },
+    { name: "بط", farm: "85 ج.م", consumer: "95 ج.م", unit: "كيلو" },
+    { name: "حمام", farm: "120 ج.م", consumer: "130 ج.م", unit: "زوج" },
+    { name: "أرانب", farm: "90 ج.م", consumer: "100 ج.م", unit: "كيلو" },
+    { name: "بانيه", farm: "—", consumer: "185 - 195 ج.م", unit: "كيلو" },
+    { name: "وراك", farm: "—", consumer: "90 - 95 ج.م", unit: "كيلو" },
+    { name: "صدور", farm: "—", consumer: "180 - 190 ج.م", unit: "كيلو" },
+    { name: "أجنحة", farm: "—", consumer: "60 - 70 ج.م", unit: "كيلو" },
+    { name: "كبدة فراخ", farm: "—", consumer: "80 - 90 ج.م", unit: "كيلو" },
+    { name: "قوانص", farm: "—", consumer: "70 - 80 ج.م", unit: "كيلو" },
+    { name: "بيض أبيض", farm: "148 ج.م", consumer: "158 ج.م", unit: "كرتونة 30" },
+    { name: "بيض أحمر", farm: "152 ج.م", consumer: "162 ج.م", unit: "كرتونة 30" },
+    { name: "بيض بلدي", farm: "160 ج.م", consumer: "170 ج.م", unit: "كرتونة 30" },
+    { name: "بيض بط", farm: "180 ج.م", consumer: "190 ج.م", unit: "كرتونة 30" },
+    { name: "بيض رومي", farm: "200 ج.م", consumer: "210 ج.م", unit: "كرتونة 30" },
+    { name: "بيض سمان", farm: "50 ج.م", consumer: "60 ج.م", unit: "طبق 20" }
   ],
+
+  // 4. اللحوم الحمراء
+  meat: [
+    { name: "لحم بقري كندوز", price: "400 ج.م", unit: "كيلو" },
+    { name: "لحم بقري بلدي", price: "450 ج.م", unit: "كيلو" },
+    { name: "لحم ضاني", price: "500 ج.م", unit: "كيلو" },
+    { name: "لحم جاموسي", price: "380 ج.م", unit: "كيلو" },
+    { name: "مفروم بلدي", price: "420 ج.م", unit: "كيلو" },
+    { name: "سجق بلدي", price: "350 ج.م", unit: "كيلو" },
+    { name: "بسطرمة", price: "500 ج.م", unit: "كيلو" }
+  ],
+
+  // 5. الأسماك
+  fish: [
+    { name: "بلطي", price: "90 ج.م", unit: "كيلو" },
+    { name: "بوري", price: "120 ج.م", unit: "كيلو" },
+    { name: "دنيس", price: "250 ج.م", unit: "كيلو" },
+    { name: "قاروص", price: "280 ج.م", unit: "كيلو" },
+    { name: "جمبري", price: "400 ج.م", unit: "كيلو" },
+    { name: "سبيط (كاليماري)", price: "300 ج.م", unit: "كيلو" },
+    { name: "سالمون", price: "350 ج.م", unit: "كيلو" }
+  ],
+
+  // 6. الخضروات والفاكهة
+  veggies: [
+    { name: "طماطم", price: "12 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" },
+    { name: "بطاطس", price: "15 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
+    { name: "بصل", price: "10 ج.م", unit: "كيلو", status: "down", statusText: "منخفض" },
+    { name: "خيار", price: "18 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" },
+    { name: "جزر", price: "14 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
+    { name: "ليمون", price: "25 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" },
+    { name: "موز", price: "35 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
+    { name: "تفاح", price: "65 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" }
+  ],
+
+  // 7. السلع الغذائية
   goods: [
-    { name: "حديد عز", price: "40,200 ج.م", unit: "طن", category: "مواد بناء" },
-    { name: "الحديد الاستثماري", price: "38,500 ج.م", unit: "طن", category: "مواد بناء" },
-    { name: "الأسمنت الرمادي", price: "2,850 ج.م", unit: "طن", category: "مواد بناء" },
-    { name: "الأرز المعبأ", price: "32 ج.م", unit: "كيلو", category: "سلع غذائية" },
-    { name: "السكر المعبأ", price: "35 ج.م", unit: "كيلو", category: "سلع غذائية" },
-    { name: "زيت الطعام الخليط", price: "65 ج.م", unit: "لتر", category: "سلع غذائية" }
+    { name: "أرز معبأ", price: "32 ج.م", unit: "كيلو" },
+    { name: "سكر معبأ", price: "35 ج.م", unit: "كيلو" },
+    { name: "زيت خليط", price: "65 ج.م", unit: "لتر" },
+    { name: "مكرونة", price: "25 ج.م", unit: "كيلو" },
+    { name: "دقيق فاخر", price: "30 ج.م", unit: "كيلو" },
+    { name: "شاي", price: "80 ج.م", unit: "علبة 250 جم" }
   ],
+
+  // 8. مواد البناء
+  building: [
+    { name: "حديد عز", price: "40,200 ج.م", unit: "طن" },
+    { name: "حديد استثماري", price: "38,500 ج.م", unit: "طن" },
+    { name: "أسمنت رمادي", price: "2,850 ج.م", unit: "طن" },
+    { name: "رمل", price: "1,200 ج.م", unit: "متر مكعب" },
+    { name: "طوب طفلي", price: "1,500 ج.م", unit: "ألف طوبة" }
+  ],
+
+  // 9. الوقود
   fuel: [
     { name: "بنزين 80", price: "13.75 ج.م", unit: "لتر" },
     { name: "بنزين 92", price: "15.25 ج.م", unit: "لتر" },
     { name: "بنزين 95", price: "17.00 ج.م", unit: "لتر" },
-    { name: "السولار", price: "13.50 ج.م", unit: "لتر" },
-    { name: "أسطوانة البوتاجاز المنزلي", price: "150.00 ج.م", unit: "أسطوانة" }
+    { name: "سولار", price: "13.50 ج.م", unit: "لتر" },
+    { name: "أسطوانة بوتاجاز", price: "150.00 ج.م", unit: "أسطوانة" }
   ],
-  veggies: [
-    { name: "الطماطم", price: "12 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" },
-    { name: "البطاطس", price: "15 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
-    { name: "البصل", price: "10 ج.م", unit: "كيلو", status: "down", statusText: "منخفض" },
-    { name: "الخيار", price: "18 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" },
-    { name: "الجزر", price: "14 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
-    { name: "الليمون", price: "25 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" },
-    { name: "الموز", price: "35 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
-    { name: "التفاح", price: "65 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" }
+
+  // 10. قطع غيار السيارات
+  cars: [
+    { name: "زيت موتور (4 لتر)", price: "800 ج.م", unit: "عبوة" },
+    { name: "فلتر زيت", price: "120 ج.م", unit: "قطعة" },
+    { name: "فلتر هواء", price: "150 ج.م", unit: "قطعة" },
+    { name: "بطارية سيارة", price: "1,500 ج.م", unit: "بطارية" },
+    { name: "إطار مقاس 15", price: "2,000 ج.م", unit: "إطار" }
   ]
 };
 
-/* ===== الأخبار العامة (بدون رياضة) ===== */
-const newsData = [
-  { id: 1, category: "مصر", title: "مصر تطلق مبادرة وطنية جديدة لدعم الشباب وريادة الأعمال", content: "أعلنت الحكومة المصرية عن مبادرة وطنية جديدة تستهدف دعم أكثر من 100 ألف شاب في مجالات التكنولوجيا والصناعة، تشمل تمويلاً ميسراً وبرامج تدريبية متخصصة.", date: getRecentDate(0) },
-  { id: 2, category: "اقتصاد", title: "البنك المركزي المصري يعلن عن استقرار في معدلات التضخم", content: "أكد البنك المركزي المصري في بيانه الأخير استقرار معدلات التضخم خلال الفترة الماضية، مع تحسن المؤشرات الاقتصادية وزيادة الاحتياطي الأجنبي.", date: getRecentDate(1) },
-  { id: 3, category: "تكنولوجيا", title: "مصر تطلق أول منصة ذكاء اصطناعي عربية متكاملة", content: "أطلقت وزارة الاتصالات منصة ذكاء اصطناعي عربية متكاملة تخدم الباحثين والشركات، وتوفر أدوات تحليل بيانات ومعالجة لغة طبيعية بالعربية.", date: getRecentDate(2) },
-  { id: 4, category: "صحة", title: "وزارة الصحة تطلق حملة وطنية للتوعية بالصحة النفسية", content: "أطلقت وزارة الصحة والسكان حملة وطنية شاملة للتوعية بالصحة النفسية، تستهدف الشباب والمراهقين، وتوفر خطوطاً ساخنة للدعم النفسي.", date: getRecentDate(3) },
-  { id: 5, category: "تعليم", title: "تطوير شامل لمناهج التعليم الفني في مصر", content: "أعلنت وزارة التربية والتعليم عن خطة تطوير شاملة لمناهج التعليم الفني، تشمل إدخال تخصصات جديدة في التكنولوجيا والطاقة المتجددة.", date: getRecentDate(4) },
-  { id: 6, category: "محليات", title: "تطوير شامل لشبكة الطرق في القاهرة الكبرى", content: "بدأت وزارة النقل خطة تطوير شاملة لشبكة الطرق في القاهرة الكبرى، تشمل إنشاء محاور مرورية جديدة وتوسيع الطرق القائمة.", date: getRecentDate(5) }
-];
-
-/* ===== قائمة المواقع (بدون رياضة) ===== */
+/* ===== قائمة الأقسام ===== */
 const egyosSites = [
-  { name: "EGYOS Gold | أسعار الذهب", category: "أسواق ومعادن", desc: "أسعار أعيرة الذهب والجنيه الذهب والسبائك.", target: "gold", external: false },
+  { name: "EGYOS Gold | الذهب والفضة", category: "أسواق ومعادن", desc: "أسعار أعيرة الذهب والجنيه الذهب والفضة.", target: "gold", external: false },
   { name: "EGYOS FX | أسعار العملات", category: "بنوك وصرف", desc: "أسعار الدولار واليورو والريال مقابل الجنيه.", target: "currency", external: false },
-  { name: "EGYOS Poultry | بورصة الدواجن", category: "ثروة داجنة", desc: "أسعار الفراخ والبيض يومياً.", target: "poultry", external: false },
-  { name: "EGYOS Steel | الحديد والأسمنت", category: "مواد البناء", desc: "أسعار الحديد والأسمنت.", target: "goods", external: false },
-  { name: "EGYOS Market | السلع الغذائية", category: "أسواق التجزئة", desc: "أسعار السلع الأساسية.", target: "goods", external: false },
-  { name: "EGYOS Energy | الوقود والطاقة", category: "طاقة وبترول", desc: "أسعار البنزين والسولار والبوتاجاز.", target: "fuel", external: false },
+  { name: "EGYOS Poultry | الدواجن والبيض", category: "ثروة داجنة", desc: "أكثر من 20 نوع من الدواجن والبيض.", target: "poultry", external: false },
+  { name: "EGYOS Meat | اللحوم الحمراء", category: "لحوم", desc: "أسعار اللحوم البقري والضاني والجاموسي.", target: "meat", external: false },
+  { name: "EGYOS Fish | الأسماك والبحريات", category: "أسماك", desc: "أسعار البلطي والبوري والجمبري والسبيط.", target: "fish", external: false },
   { name: "EGYOS Fresh | الخضروات والفاكهة", category: "أسواق طازجة", desc: "أسعار الخضروات والفاكهة.", target: "veggies", external: false },
-  { name: "EGYOS News | أخبارنا", category: "أخبار EGYOS", desc: "أخبار محلية مكتوبة من تحريرنا.", target: "news", external: false },
-  { name: "EGYOS Tools | أدوات حصرية", category: "أدوات EGYOS", desc: "حاسبات ومحولات شغالة جوه الموقع.", target: "tools", external: false },
-  { name: "EGYOS Gov | الخدمات الحكومية", category: "خدمات رسمية", desc: "روابط المنصات الحكومية الرسمية.", target: "gov", external: false },
+  { name: "EGYOS Food | السلع الغذائية", category: "سلع غذائية", desc: "أسعار الأرز والسكر والزيت والمكرونة.", target: "goods", external: false },
+  { name: "EGYOS Build | مواد البناء", category: "مواد بناء", desc: "أسعار الحديد والأسمنت والرمل والطوب.", target: "building", external: false },
+  { name: "EGYOS Energy | الوقود والطاقة", category: "طاقة وبترول", desc: "أسعار البنزين والسولار والبوتاجاز.", target: "fuel", external: false },
+  { name: "EGYOS Auto | قطع غيار السيارات", category: "سيارات", desc: "أسعار الزيوت والإطارات والبطاريات.", target: "cars", external: false },
   { name: "تواصل معنا", category: "دعم", desc: "راسلنا واقترح.", target: "contact", external: false },
   { name: "فريق EGYOS", category: "عن المشروع", desc: "تعرّف على الفريق.", target: "team", external: false }
 ];
@@ -129,7 +183,7 @@ function showToast(text) {
 }
 function closeToast() { document.getElementById("welcomeToast").classList.remove("show"); }
 
-/* ===== عرض الجداول ===== */
+/* ===== عرض الجداول (الـ 10 أقسام) ===== */
 function renderGold() {
   document.getElementById("goldTableBody").innerHTML = marketData.gold.map(g => `
     <tr><td>${g.name}</td><td>${g.buy}</td><td>${g.sell}</td><td><span class="badge-${g.status}">${g.statusText}</span></td></tr>`).join("");
@@ -145,54 +199,53 @@ function renderPoultry() {
     <tr><td>${p.name}</td><td>${p.farm}</td><td>${p.consumer}</td><td>${p.unit}</td></tr>`).join("");
   document.getElementById("poultryUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
 }
-function renderGoods() {
-  document.getElementById("goodsTableBody").innerHTML = marketData.goods.map(g => `
-    <tr><td>${g.name}</td><td>${g.price}</td><td>${g.unit}</td><td>${g.category}</td></tr>`).join("");
-  document.getElementById("goodsUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+function renderMeat() {
+  document.getElementById("meatTableBody").innerHTML = marketData.meat.map(m => `
+    <tr><td>${m.name}</td><td>${m.price}</td><td>${m.unit}</td></tr>`).join("");
+  document.getElementById("meatUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
 }
-function renderFuel() {
-  document.getElementById("fuelTableBody").innerHTML = marketData.fuel.map(f => `
+function renderFish() {
+  document.getElementById("fishTableBody").innerHTML = marketData.fish.map(f => `
     <tr><td>${f.name}</td><td>${f.price}</td><td>${f.unit}</td></tr>`).join("");
-  document.getElementById("fuelUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+  document.getElementById("fishUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
 }
 function renderVeggies() {
   document.getElementById("veggiesTableBody").innerHTML = marketData.veggies.map(v => `
     <tr><td>${v.name}</td><td>${v.price}</td><td>${v.unit}</td><td><span class="badge-${v.status}">${v.statusText}</span></td></tr>`).join("");
   document.getElementById("veggiesUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
 }
+function renderGoods() {
+  document.getElementById("goodsTableBody").innerHTML = marketData.goods.map(g => `
+    <tr><td>${g.name}</td><td>${g.price}</td><td>${g.unit}</td></tr>`).join("");
+  document.getElementById("goodsUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderBuilding() {
+  document.getElementById("buildingTableBody").innerHTML = marketData.building.map(b => `
+    <tr><td>${b.name}</td><td>${b.price}</td><td>${b.unit}</td></tr>`).join("");
+  document.getElementById("buildingUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderFuel() {
+  document.getElementById("fuelTableBody").innerHTML = marketData.fuel.map(f => `
+    <tr><td>${f.name}</td><td>${f.price}</td><td>${f.unit}</td></tr>`).join("");
+  document.getElementById("fuelUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderCars() {
+  document.getElementById("carsTableBody").innerHTML = marketData.cars.map(c => `
+    <tr><td>${c.name}</td><td>${c.price}</td><td>${c.unit}</td></tr>`).join("");
+  document.getElementById("carsUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
 
 function renderTicker() {
   const grid = document.getElementById("homeTickerGrid");
   const g21 = marketData.gold.find(g => g.name.includes("21"));
   const usd = marketData.currency.find(c => c.code === "USD");
-  const white = marketData.poultry.find(p => p.name.includes("البيضاء"));
-  const steel = marketData.goods.find(g => g.name.includes("الاستثماري"));
+  const white = marketData.poultry.find(p => p.name.includes("بيضاء"));
+  const steel = marketData.building.find(b => b.name.includes("الاستثماري"));
   grid.innerHTML = `
     <div class="ticker-card" onclick="switchSite('gold')"><span class="ticker-label">الذهب عيار 21</span><strong class="ticker-val">${g21 ? g21.sell : "—"}</strong><span class="ticker-sub">عرض باقي الأعيرة ←</span></div>
     <div class="ticker-card" onclick="switchSite('currency')"><span class="ticker-label">الدولار الأمريكي</span><strong class="ticker-val">${usd ? usd.sell : "—"}</strong><span class="ticker-sub">عرض العملات ←</span></div>
     <div class="ticker-card" onclick="switchSite('poultry')"><span class="ticker-label">الفراخ البيضاء</span><strong class="ticker-val">${white ? white.farm : "—"}</strong><span class="ticker-sub">عرض الدواجن ←</span></div>
-    <div class="ticker-card" onclick="switchSite('goods')"><span class="ticker-label">الحديد الاستثماري</span><strong class="ticker-val">${steel ? steel.price : "—"}</strong><span class="ticker-sub">عرض السلع ←</span></div>`;
-}
-
-/* ===== عرض الأخبار ===== */
-function renderNewsGrid(newsArray, containerId, limit) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-  const items = limit ? newsArray.slice(0, limit) : newsArray;
-  container.innerHTML = items.map(n => `
-    <div class="news-card">
-      <span class="news-category">${n.category}</span>
-      <h4>${n.title}</h4>
-      <p>${n.content}</p>
-      <span class="news-date">📅 ${n.date}</span>
-    </div>`).join("");
-}
-
-function filterNews(cat, btn) {
-  document.querySelectorAll("#site-news .filter-btn").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  const filtered = cat === "all" ? newsData : newsData.filter(n => n.category === cat);
-  renderNewsGrid(filtered, "allNewsGrid");
+    <div class="ticker-card" onclick="switchSite('building')"><span class="ticker-label">الحديد الاستثماري</span><strong class="ticker-val">${steel ? steel.price : "—"}</strong><span class="ticker-sub">عرض مواد البناء ←</span></div>`;
 }
 
 /* ===== عرض المواقع ===== */
@@ -200,7 +253,7 @@ function renderSites(list) {
   const grid = document.getElementById("sitesGrid");
   const count = document.getElementById("sitesCount");
   grid.innerHTML = "";
-  count.textContent = `عدد المواقع: ${list.length}`;
+  count.textContent = `عدد الأقسام: ${list.length}`;
   list.forEach(site => {
     const card = document.createElement("div");
     card.className = "site-card";
@@ -223,16 +276,17 @@ function switchSite(siteKey) {
   });
 
   const titles = {
-    home: { t: "EGYOS", s: "أسعار وأخبار وخدمات مصر" },
-    news: { t: "أخبار EGYOS", s: "أخبار من تحريرنا" },
-    gold: { t: "EGYOS Gold", s: "أسعار الذهب" },
+    home: { t: "EGYOS", s: "أكبر مجلة أسعار في مصر" },
+    gold: { t: "EGYOS Gold", s: "أسعار الذهب والفضة" },
     currency: { t: "EGYOS FX", s: "أسعار العملات" },
-    poultry: { t: "EGYOS Poultry", s: "بورصة الدواجن" },
-    goods: { t: "EGYOS Market", s: "السلع" },
-    fuel: { t: "EGYOS Energy", s: "الوقود" },
-    veggies: { t: "EGYOS Fresh", s: "الخضروات" },
-    tools: { t: "EGYOS Tools", s: "الأدوات" },
-    gov: { t: "EGYOS Gov", s: "الخدمات الحكومية" },
+    poultry: { t: "EGYOS Poultry", s: "الدواجن والبيض" },
+    meat: { t: "EGYOS Meat", s: "اللحوم الحمراء" },
+    fish: { t: "EGYOS Fish", s: "الأسماك والبحريات" },
+    veggies: { t: "EGYOS Fresh", s: "الخضروات والفاكهة" },
+    goods: { t: "EGYOS Food", s: "السلع الغذائية" },
+    building: { t: "EGYOS Build", s: "مواد البناء" },
+    fuel: { t: "EGYOS Energy", s: "الوقود والطاقة" },
+    cars: { t: "EGYOS Auto", s: "قطع غيار السيارات" },
     contact: { t: "تواصل معنا", s: "الدعم والاقتراحات" },
     admin: { t: "لوحة المسؤول", s: "الإدارة" },
     team: { t: "فريق EGYOS", s: "الفريق" }
@@ -270,45 +324,6 @@ function updateClock() {
   if (!el) return;
   const cairo = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Cairo" }));
   el.textContent = `${String(cairo.getHours()).padStart(2,"0")}:${String(cairo.getMinutes()).padStart(2,"0")}:${String(cairo.getSeconds()).padStart(2,"0")}`;
-}
-
-/* ===== الإضافات ===== */
-function updateExtras() {
-  // التاريخ الهجري
-  try {
-    const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
-    document.getElementById('hijriDate').textContent = hijri + " هـ";
-  } catch(e) { document.getElementById('hijriDate').textContent = "غير متاح"; }
-
-  // الطقس
-  document.getElementById('weatherData').textContent = "القاهرة: 24° مشمس ☀️";
-
-  // آية اليوم
-  const verses = [
-    "﴿ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾",
-    "﴿ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ﴾",
-    "﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾",
-    "﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾"
-  ];
-  document.getElementById('dailyVerse').textContent = verses[Math.floor(Math.random() * verses.length)];
-}
-
-let userScore = 0;
-let aiScore = 0;
-function playGame(playerChoice) {
-  const choices = ["حجر", "ورقة", "مقص"];
-  const aiChoice = choices[Math.floor(Math.random() * 3)];
-  let result = "";
-  
-  if (playerChoice === aiChoice) result = "تعادل! 🤝";
-  else if (
-    (playerChoice === "حجر" && aiChoice === "مقص") ||
-    (playerChoice === "ورقة" && aiChoice === "حجر") ||
-    (playerChoice === "مقص" && aiChoice === "ورقة")
-  ) { result = "إنت كسبت! 🎉"; userScore++; }
-  else { result = "الكمبيوتر كسب! 💻"; aiScore++; }
-  
-  document.getElementById('gameResult').textContent = `إنت: ${playerChoice} | الكمبيوتر: ${aiChoice} → ${result} (${userScore} - ${aiScore})`;
 }
 
 /* ===== التسجيل الإجباري ===== */
@@ -371,8 +386,8 @@ function doRegister() {
 function openPriceUpdater() {
   const g21 = marketData.gold.find(g => g.name.includes("21"));
   const usd = marketData.currency.find(c => c.code === "USD");
-  const white = marketData.poultry.find(p => p.name.includes("البيضاء"));
-  const steel = marketData.goods.find(g => g.name.includes("الاستثماري"));
+  const white = marketData.poultry.find(p => p.name.includes("بيضاء"));
+  const steel = marketData.building.find(b => b.name.includes("الاستثماري"));
   document.getElementById("inpGold21Sell").value = g21 ? g21.sell : "";
   document.getElementById("inpGold21Buy").value = g21 ? g21.buy : "";
   document.getElementById("inpUsdSell").value = usd ? usd.sell : "";
@@ -393,9 +408,9 @@ function saveDailyPrices() {
   if (g21) { if (g21Sell) g21.sell = g21Sell; if (g21Buy) g21.buy = g21Buy; }
   const usd = marketData.currency.find(c => c.code === "USD");
   if (usd && usdSell) usd.sell = usdSell;
-  const white = marketData.poultry.find(p => p.name.includes("البيضاء"));
+  const white = marketData.poultry.find(p => p.name.includes("بيضاء"));
   if (white && poultryWhite) white.farm = poultryWhite;
-  const steelItem = marketData.goods.find(g => g.name.includes("الاستثماري"));
+  const steelItem = marketData.building.find(b => b.name.includes("الاستثماري"));
   if (steelItem && steel) steelItem.price = steel;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(marketData));
   renderAll();
@@ -408,86 +423,6 @@ function resetDefaultPrices() {
   renderAll();
   closePriceUpdater();
   showToast("🔄 تمت الاستعادة");
-}
-
-/* ===== الأدوات ===== */
-const currencyRates = { USD: 49.65, EUR: 52.35, GBP: 62.75, SAR: 13.23, AED: 13.52, KWD: 161.40, EGP: 1 };
-
-function convertCurrency() {
-  const amount = parseFloat(document.getElementById("convAmount").value);
-  const from = document.getElementById("convFrom").value;
-  const to = document.getElementById("convTo").value;
-  const res = document.getElementById("convResult");
-  if (isNaN(amount)) { res.textContent = "❌ مبلغ غير صحيح"; return; }
-  const final = (amount * currencyRates[from]) / currencyRates[to];
-  res.textContent = `${amount} ${from} = ${final.toFixed(2)} ${to}`;
-}
-
-function calcAge() {
-  const birth = document.getElementById("birthDate").value;
-  const res = document.getElementById("ageResult");
-  if (!birth) { res.textContent = "❌ اختر تاريخ ميلادك"; return; }
-  const b = new Date(birth), now = new Date();
-  let years = now.getFullYear() - b.getFullYear();
-  let months = now.getMonth() - b.getMonth();
-  let days = now.getDate() - b.getDate();
-  if (days < 0) { months--; days += 30; }
-  if (months < 0) { years--; months += 12; }
-  res.textContent = `عمرك: ${years} سنة و ${months} شهر و ${days} يوم 🎂`;
-}
-
-function convertUnit() {
-  const val = parseFloat(document.getElementById("unitValue").value);
-  const type = document.getElementById("unitType").value;
-  const res = document.getElementById("unitResult");
-  if (isNaN(val)) { res.textContent = "❌ قيمة غير صحيحة"; return; }
-  let out = "";
-  if (type === "km") out = `${val} كم = ${(val*1000).toFixed(2)} متر`;
-  else if (type === "kg") out = `${val} كجم = ${(val*1000).toFixed(2)} جرام`;
-  else if (type === "c") out = `${val}° مئوي = ${((val*9/5)+32).toFixed(2)}° فهرنهايت`;
-  else if (type === "m2") out = `${val} م² = ${(val*10.764).toFixed(2)} قدم²`;
-  else if (type === "l") out = `${val} لتر = ${(val*1000).toFixed(0)} مل`;
-  res.textContent = out;
-}
-
-function genPassword() {
-  const len = parseInt(document.getElementById("passLength").value) || 12;
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
-  let pass = "";
-  for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
-  document.getElementById("passResult").textContent = pass;
-}
-
-function calcZakat() {
-  const val = parseFloat(document.getElementById("zakatValue").value);
-  const res = document.getElementById("zakatResult");
-  if (isNaN(val) || val <= 0) { res.textContent = "❌ مبلغ غير صحيح"; return; }
-  res.textContent = `الزكاة = ${(val * 0.025).toFixed(2)} ج.م (2.5%)`;
-}
-
-function calcLoan() {
-  const amount = parseFloat(document.getElementById("loanAmount").value);
-  const months = parseInt(document.getElementById("loanMonths").value);
-  const rate = parseFloat(document.getElementById("loanRate").value);
-  const res = document.getElementById("loanResult");
-  if (isNaN(amount) || isNaN(months) || isNaN(rate) || months <= 0) {
-    res.textContent = "❌ بيانات غير صحيحة"; return;
-  }
-  const monthlyRate = rate / 100 / 12;
-  let monthly;
-  if (monthlyRate === 0) monthly = amount / months;
-  else monthly = (amount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
-  res.textContent = `القسط الشهري ≈ ${monthly.toFixed(2)} ج.م — الإجمالي ≈ ${(monthly*months).toFixed(2)} ج.م`;
-}
-
-function calcNetSalary() {
-  const gross = parseFloat(document.getElementById("grossSalary").value);
-  const res = document.getElementById("salaryResult");
-  if (isNaN(gross) || gross <= 0) { res.textContent = "❌ راتب غير صحيح"; return; }
-  const insurance = gross * 0.11;
-  const tax = gross > 10000 ? (gross - 10000) * 0.1 : 0;
-  const net = gross - insurance - tax;
-  res.textContent = `التأمينات: ${insurance.toFixed(0)} | الضريبة: ${tax.toFixed(0)} | الصافي: ${net.toFixed(0)} ج.م`;
 }
 
 /* ===== التواصل (3 رسائل) ===== */
@@ -556,12 +491,10 @@ function updateVisitors() {
 
 /* ===== الرسم الكامل ===== */
 function renderAll() {
-  renderGold(); renderCurrency(); renderPoultry(); renderGoods(); renderFuel(); renderVeggies();
+  renderGold(); renderCurrency(); renderPoultry(); renderMeat(); renderFish();
+  renderVeggies(); renderGoods(); renderBuilding(); renderFuel(); renderCars();
   renderTicker();
   renderSites(egyosSites);
-  renderNewsGrid(newsData, "allNewsGrid");
-  renderNewsGrid(newsData, "homeNewsGrid", 3);
-  updateExtras();
   document.getElementById("lastUpdateBadge").textContent = "آخر تحديث: " + marketData.lastUpdated;
 }
 
@@ -613,5 +546,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  console.log("%c🇪🇬 EGYOS v4.2 — من غير رياضة!", "color:#c99a3f;font-size:16px;font-weight:bold;");
+  console.log("%c🇪🇬 EGYOS v5.0 — مجلة الأسعار جاهزة!", "color:#c99a3f;font-size:16px;font-weight:bold;");
 });
