@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="EGYOS — بوابة مصرية شاملة للأسعار والأخبار والخدمات الرسمية" />
-  <title>EGYOS — أسعار وأخبار وخدمات مصر</title>
+  <meta name="description" content="EGYOS — أكبر مجلة أسعار في مصر" />
+  <title>EGYOS — أكبر مجلة أسعار في مصر</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇪🇬</text></svg>" />
 </head>
@@ -20,7 +20,7 @@
     <div class="mandatory-box">
       <div class="brand" style="justify-content:center;margin-bottom:16px;">
         <span class="brand-badge">EG</span>
-        <div><h1>EGYOS</h1><p>أسعار وأخبار وخدمات مصر</p></div>
+        <div><h1>EGYOS</h1><p>أكبر مجلة أسعار في مصر</p></div>
       </div>
       <h2 style="text-align:center;margin-bottom:8px;">أهلاً بيك! 👋</h2>
       <p style="text-align:center;color:var(--muted);margin-bottom:20px;">سجل بياناتك الأول عشان تدخل الموقع وتستمتع بكل الخدمات.</p>
@@ -41,7 +41,7 @@
         <span class="brand-badge">EG</span>
         <div>
           <h1 id="currentSiteName">EGYOS</h1>
-          <p id="currentSiteTag">أسعار وأخبار وخدمات مصر</p>
+          <p id="currentSiteTag">أكبر مجلة أسعار في مصر</p>
         </div>
       </div>
 
@@ -50,24 +50,26 @@
           <span id="egyptClock">--:--:--</span>
           <small>بتوقيت القاهرة</small>
         </div>
-        <input type="text" id="globalSearch" placeholder="ابحث عن خدمة، سعر، أو قسم..." oninput="filterSites()" />
+        <input type="text" id="globalSearch" placeholder="ابحث عن سلعة، سعر، أو قسم..." oninput="filterSites()" />
         <button class="btn-outline" id="loginBtn" onclick="openAuthModal()">تسجيل الدخول</button>
         <button id="themeToggle" class="btn-outline" onclick="toggleTheme()">🌙</button>
       </div>
     </div>
 
-    <!-- شريط التنقل (اتشال منه الرياضة) -->
+    <!-- شريط التنقل -->
     <nav class="sites-nav">
       <div class="container nav-scroll">
         <button class="nav-btn active" data-site="home" onclick="switchSite('home')">الرئيسية</button>
-        <button class="nav-btn" data-site="news" onclick="switchSite('news')">أخبار EGYOS</button>
-        <button class="nav-btn" data-site="gold" onclick="switchSite('gold')">الذهب</button>
+        <button class="nav-btn" data-site="gold" onclick="switchSite('gold')">الذهب والفضة</button>
         <button class="nav-btn" data-site="currency" onclick="switchSite('currency')">العملات</button>
-        <button class="nav-btn" data-site="poultry" onclick="switchSite('poultry')">الدواجن</button>
-        <button class="nav-btn" data-site="goods" onclick="switchSite('goods')">السلع</button>
+        <button class="nav-btn" data-site="poultry" onclick="switchSite('poultry')">الدواجن والبيض</button>
+        <button class="nav-btn" data-site="meat" onclick="switchSite('meat')">اللحوم الحمراء</button>
+        <button class="nav-btn" data-site="fish" onclick="switchSite('fish')">الأسماك</button>
+        <button class="nav-btn" data-site="veggies" onclick="switchSite('veggies')">الخضروات والفاكهة</button>
+        <button class="nav-btn" data-site="goods" onclick="switchSite('goods')">السلع الغذائية</button>
+        <button class="nav-btn" data-site="building" onclick="switchSite('building')">مواد البناء</button>
         <button class="nav-btn" data-site="fuel" onclick="switchSite('fuel')">الوقود</button>
-        <button class="nav-btn" data-site="veggies" onclick="switchSite('veggies')">الخضروات</button>
-        <button class="nav-btn" data-site="tools" onclick="switchSite('tools')">أدوات EGYOS</button>
+        <button class="nav-btn" data-site="cars" onclick="switchSite('cars')">قطع غيار السيارات</button>
         <button class="nav-btn" data-site="contact" onclick="switchSite('contact')">تواصل معنا</button>
         <button class="nav-btn" data-site="team" onclick="switchSite('team')">الفريق</button>
       </div>
@@ -81,14 +83,14 @@
       <div class="hero-banner">
         <div>
           <div class="hero-meta">
-            <span class="status-pill">شبكة EGYOS • واجهة موحدة</span>
+            <span class="status-pill">شبكة EGYOS • مجلة الأسعار</span>
             <span class="update-pill" id="lastUpdateBadge">آخر تحديث: جاري التحميل...</span>
           </div>
-          <h2>كل أسعار السوق المصري والخدمات الرسمية في مكان واحد</h2>
-          <p>تنقّل بين كل الأقسام بضغطة واحدة، مع تحديث يومي للأسعار وأخبار خاصة بـ EGYOS.</p>
+          <h2>أكبر مجلة أسعار في مصر بين يديك</h2>
+          <p>تنقّل بين أكثر من 20 قسم للأسعار، من الذهب والعملات للدواجن والخضروات ومواد البناء.</p>
         </div>
         <div class="hero-stats">
-          <div class="stat-box"><strong id="totalSitesStat">+40</strong><span>موقع وقسم</span></div>
+          <div class="stat-box"><strong id="totalSitesStat">+20</strong><span>قسم أسعار</span></div>
           <div class="stat-box"><strong>يومي</strong><span>تحديث الأسعار</span></div>
           <div class="stat-box"><strong id="visitorCount">0</strong><span>زائر</span></div>
         </div>
@@ -96,66 +98,18 @@
 
       <div class="ticker-grid" id="homeTickerGrid"></div>
 
-      <!-- ===== الإضافات الجديدة ===== -->
-      <div class="extras-grid">
-        <div class="extra-card">
-          <h4>📅 التاريخ الهجري</h4>
-          <p id="hijriDate">جاري التحميل...</p>
-        </div>
-        <div class="extra-card">
-          <h4>🌤️ حالة الطقس في القاهرة</h4>
-          <p id="weatherData">جاري التحميل...</p>
-        </div>
-        <div class="extra-card">
-          <h4>📖 آية اليوم</h4>
-          <p id="dailyVerse" style="font-style: italic;">جاري التحميل...</p>
-        </div>
-        <div class="extra-card">
-          <h4>🎮 حجر ورقة مقص</h4>
-          <div class="game-buttons">
-            <button onclick="playGame('حجر')">✊ حجر</button>
-            <button onclick="playGame('ورقة')">✋ ورقة</button>
-            <button onclick="playGame('مقص')">✌️ مقص</button>
-          </div>
-          <p id="gameResult" style="margin-top:8px;">اختار عشان تلعب!</p>
-        </div>
-      </div>
-
-      <!-- الأخبار -->
+      <!-- شبكة المواقع/الأقسام -->
       <div class="section-header">
-        <h3>📰 أحدث أخبار EGYOS</h3>
-        <span onclick="switchSite('news')" style="cursor:pointer;color:var(--accent);">عرض الكل ←</span>
-      </div>
-      <div class="news-grid" id="homeNewsGrid"></div>
-
-      <!-- المواقع -->
-      <div class="section-header" style="margin-top:32px;">
-        <h3>مواقع شبكة EGYOS المتخصصة</h3>
-        <span id="sitesCount">عرض جميع المواقع</span>
+        <h3>أقسام الأسعار</h3>
+        <span id="sitesCount">عرض جميع الأقسام</span>
       </div>
       <div class="sites-grid" id="sitesGrid"></div>
     </section>
 
-    <!-- ===== قسم أخبار EGYOS ===== -->
-    <section id="site-news" class="site-view">
-      <div class="view-header">
-        <div><h2>📰 أخبار EGYOS | أخبار من تحريرنا</h2><p>أخبار محلية مكتوبة بأسلوب EGYOS، بتتحدث باستمرار</p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="news-filter-bar">
-        <button class="filter-btn active" onclick="filterNews('all', this)">الكل</button>
-        <button class="filter-btn" onclick="filterNews('مصر', this)">مصر</button>
-        <button class="filter-btn" onclick="filterNews('اقتصاد', this)">اقتصاد</button>
-        <button class="filter-btn" onclick="filterNews('تكنولوجيا', this)">تكنولوجيا</button>
-        <button class="filter-btn" onclick="filterNews('محليات', this)">محليات</button>
-      </div>
-      <div class="news-grid" id="allNewsGrid"></div>
-    </section>
-
-    <!-- ===== الذهب ===== -->
+    <!-- ===== الذهب والفضة ===== -->
     <section id="site-gold" class="site-view">
       <div class="view-header">
-        <div><h2>EGYOS Gold | أسعار الذهب</h2><p id="goldUpdateNote"></p></div>
+        <div><h2>EGYOS Gold | أسعار الذهب والفضة</h2><p id="goldUpdateNote"></p></div>
         <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
       </div>
       <div class="table-card"><table><thead><tr><th>العيار / الوزن</th><th>شراء</th><th>بيع</th><th>الحالة</th></tr></thead><tbody id="goldTableBody"></tbody></table></div>
@@ -170,22 +124,58 @@
       <div class="table-card"><table><thead><tr><th>العملة</th><th>الرمز</th><th>شراء</th><th>بيع</th></tr></thead><tbody id="currencyTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== الدواجن ===== -->
+    <!-- ===== الدواجن والبيض ===== -->
     <section id="site-poultry" class="site-view">
       <div class="view-header">
-        <div><h2>EGYOS Poultry | بورصة الدواجن</h2><p id="poultryUpdateNote"></p></div>
+        <div><h2>EGYOS Poultry | الدواجن والبيض</h2><p id="poultryUpdateNote"></p></div>
         <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
       </div>
       <div class="table-card"><table><thead><tr><th>الصنف</th><th>المزرعة/الجملة</th><th>المستهلك</th><th>الوحدة</th></tr></thead><tbody id="poultryTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== السلع ===== -->
-    <section id="site-goods" class="site-view">
+    <!-- ===== اللحوم الحمراء ===== -->
+    <section id="site-meat" class="site-view">
       <div class="view-header">
-        <div><h2>EGYOS Market | السلع ومواد البناء</h2><p id="goodsUpdateNote"></p></div>
+        <div><h2>EGYOS Meat | اللحوم الحمراء</h2><p id="meatUpdateNote"></p></div>
         <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
       </div>
-      <div class="table-card"><table><thead><tr><th>السلعة</th><th>السعر</th><th>الوحدة</th><th>التصنيف</th></tr></thead><tbody id="goodsTableBody"></tbody></table></div>
+      <div class="table-card"><table><thead><tr><th>النوع</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="meatTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== الأسماك ===== -->
+    <section id="site-fish" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Fish | الأسماك والبحريات</h2><p id="fishUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>النوع</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="fishTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== الخضروات والفاكهة ===== -->
+    <section id="site-veggies" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Fresh | الخضروات والفاكهة</h2><p id="veggiesUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th><th>الحالة</th></tr></thead><tbody id="veggiesTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== السلع الغذائية ===== -->
+    <section id="site-goods" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Food | السلع الغذائية</h2><p id="goodsUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>السلعة</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="goodsTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== مواد البناء ===== -->
+    <section id="site-building" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Build | مواد البناء</h2><p id="buildingUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>الخامة</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="buildingTableBody"></tbody></table></div>
     </section>
 
     <!-- ===== الوقود ===== -->
@@ -197,102 +187,13 @@
       <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="fuelTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== الخضروات ===== -->
-    <section id="site-veggies" class="site-view">
+    <!-- ===== قطع غيار السيارات ===== -->
+    <section id="site-cars" class="site-view">
       <div class="view-header">
-        <div><h2>EGYOS Fresh | الخضروات والفاكهة</h2><p id="veggiesUpdateNote"></p></div>
+        <div><h2>EGYOS Auto | قطع غيار السيارات</h2><p id="carsUpdateNote"></p></div>
         <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
       </div>
-      <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th><th>الحالة</th></tr></thead><tbody id="veggiesTableBody"></tbody></table></div>
-    </section>
-
-    <!-- ===== أدوات EGYOS ===== -->
-    <section id="site-tools" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Tools | أدوات حصرية</h2><p>أدوات شغالة جوه الموقع باسم EGYOS — كلها من برمجتنا</p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="tools-grid">
-        <div class="tool-card">
-          <h4>💱 حاسبة تحويل العملات</h4>
-          <input type="number" id="convAmount" placeholder="المبلغ" value="100" />
-          <select id="convFrom">
-            <option value="USD">دولار أمريكي</option>
-            <option value="EUR">يورو</option>
-            <option value="GBP">جنيه إسترليني</option>
-            <option value="SAR">ريال سعودي</option>
-            <option value="AED">درهم إماراتي</option>
-            <option value="KWD">دينار كويتي</option>
-            <option value="EGP">جنيه مصري</option>
-          </select>
-          <select id="convTo">
-            <option value="EGP">جنيه مصري</option>
-            <option value="USD">دولار أمريكي</option>
-            <option value="EUR">يورو</option>
-            <option value="GBP">جنيه إسترليني</option>
-            <option value="SAR">ريال سعودي</option>
-            <option value="AED">درهم إماراتي</option>
-            <option value="KWD">دينار كويتي</option>
-          </select>
-          <button class="site-action" onclick="convertCurrency()">حوّل</button>
-          <p id="convResult" class="tool-result">النتيجة هتظهر هنا</p>
-        </div>
-
-        <div class="tool-card">
-          <h4>🎂 حاسبة العمر</h4>
-          <input type="date" id="birthDate" />
-          <button class="site-action" onclick="calcAge()">احسب عمري</button>
-          <p id="ageResult" class="tool-result">النتيجة هتظهر هنا</p>
-        </div>
-
-        <div class="tool-card">
-          <h4>📏 محول الوحدات</h4>
-          <input type="number" id="unitValue" placeholder="القيمة" value="1" />
-          <select id="unitType">
-            <option value="km">كيلومتر ← متر</option>
-            <option value="kg">كيلوجرام ← جرام</option>
-            <option value="c">مئوي ← فهرنهايت</option>
-            <option value="m2">متر مربع ← قدم مربع</option>
-            <option value="l">لتر ← مل</option>
-          </select>
-          <button class="site-action" onclick="convertUnit()">حوّل</button>
-          <p id="unitResult" class="tool-result">النتيجة هتظهر هنا</p>
-        </div>
-
-        <div class="tool-card">
-          <h4>🔐 مولد كلمة مرور قوية</h4>
-          <input type="number" id="passLength" value="12" min="6" max="32" />
-          <button class="site-action" onclick="genPassword()">ولّد كلمة مرور</button>
-          <p id="passResult" class="tool-result">اضغط الزر</p>
-        </div>
-
-        <div class="tool-card">
-          <h4>🧮 حاسبة الزكاة (2.5%)</h4>
-          <input type="number" id="zakatValue" placeholder="المبلغ" value="10000" />
-          <button class="site-action" onclick="calcZakat()">احسب الزكاة</button>
-          <p id="zakatResult" class="tool-result">النتيجة هتظهر هنا</p>
-        </div>
-
-        <div class="tool-card">
-          <h4>🏦 حاسبة القرض / التقسيط</h4>
-          <input type="number" id="loanAmount" placeholder="المبلغ" value="50000" />
-          <input type="number" id="loanMonths" placeholder="عدد الشهور" value="12" />
-          <input type="number" id="loanRate" placeholder="نسبة الفائدة %" value="10" />
-          <button class="site-action" onclick="calcLoan()">احسب القسط</button>
-          <p id="loanResult" class="tool-result">النتيجة هتظهر هنا</p>
-        </div>
-
-        <div class="tool-card">
-          <h4>💰 حاسبة الراتب الصافي</h4>
-          <input type="number" id="grossSalary" placeholder="الراتب الإجمالي" value="10000" />
-          <button class="site-action" onclick="calcNetSalary()">احسب الصافي</button>
-          <p id="salaryResult" class="tool-result">النتيجة هتظهر هنا</p>
-        </div>
-      </div>
-      <div class="coming-soon-box">
-        <h3>✨ انتظروا المزيد قريباً...</h3>
-        <p>نعمل حالياً على إضافة أدوات جديدة: محول التاريخ الهجري، حاسبة التوفير، مولد الأسماء العشوائية، والمزيد.</p>
-      </div>
+      <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="carsTableBody"></tbody></table></div>
     </section>
 
     <!-- ===== تواصل معنا ===== -->
@@ -418,7 +319,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <p><strong>EGYOS</strong> — أسعار وأخبار وخدمات مصر</p>
+        <p><strong>EGYOS</strong> — أكبر مجلة أسعار في مصر</p>
         <p class="footer-note">المشروع من تطوير <strong>حازم</strong> — المؤسس والمطوّر الرئيسي.</p>
         <p class="footer-note martyrs-footer">🇪🇬 اللهم ارحم شهداء مصر وشهداء الطريق الدائري 🇪🇬</p>
       </div>
