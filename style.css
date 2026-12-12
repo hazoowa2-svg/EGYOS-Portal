@@ -1,4 +1,4 @@
-/* ====== EGYOS v9.0 — التصميم الاحترافي النهائي ====== */
+/* ====== EGYOS v11.0 — التصميم النهائي الشامل ====== */
 
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
 
@@ -69,24 +69,6 @@ body {
   border-bottom: 2px solid var(--accent);
 }
 
-/* ===== التسجيل الإجباري ===== */
-.mandatory-overlay {
-  position: fixed; inset: 0;
-  background: rgba(10, 25, 47, 0.95);
-  backdrop-filter: blur(10px);
-  z-index: 9999;
-  display: grid; place-items: center;
-  padding: 20px;
-}
-.mandatory-box {
-  background: var(--surface);
-  border: 1px solid var(--accent);
-  border-radius: 20px;
-  padding: 40px 30px;
-  max-width: 480px; width: 100%;
-  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
-}
-
 /* ===== الهيدر ===== */
 .topbar {
   background: var(--surface);
@@ -120,7 +102,6 @@ body {
   padding: 10px 16px;
   border: 1px solid var(--border); border-radius: 30px;
   background: var(--bg); color: var(--text); font-size: 0.95rem;
-  transition: all 0.3s;
 }
 .topbar-actions input:focus {
   outline: none; border-color: var(--accent);
@@ -191,7 +172,6 @@ body {
 }
 .hero-banner h2 { font-size: 2rem; margin-bottom: 10px; font-weight: 900; color: #fff; }
 .hero-banner p { color: #a8b2d1; max-width: 600px; }
-
 .hero-stats { display: flex; gap: 15px; flex-wrap: wrap; }
 .stat-box {
   background: rgba(255,255,255,0.05);
@@ -200,6 +180,44 @@ body {
 }
 .stat-box strong { display: block; font-size: 1.8rem; color: var(--accent); font-weight: 900; }
 .stat-box span { font-size: 0.85rem; color: #a8b2d1; }
+
+/* ===== شريط الأخبار ===== */
+.news-marquee-container {
+  background: var(--primary);
+  border-radius: 12px;
+  padding: 12px 0;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-left: 4px solid var(--accent);
+}
+.news-marquee {
+  white-space: nowrap;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1rem;
+  padding-right: 100%;
+  animation: marquee 20s linear infinite;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ===== عداد الزوار ===== */
+.visitor-counter-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+.visitor-counter-box strong { color: var(--accent); font-size: 1.4rem; font-weight: 900; }
 
 /* ===== كروت المؤشرات ===== */
 .ticker-grid {
@@ -264,7 +282,6 @@ body {
 }
 .view-header h2 { font-size: 1.6rem; font-weight: 900; color: var(--text); }
 .view-header p { color: var(--muted); font-size: 0.9rem; }
-
 .table-card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 16px; overflow-x: auto;
@@ -280,7 +297,6 @@ tr:last-child td { border-bottom: none; }
 tbody tr { transition: background 0.2s; }
 tbody tr:hover { background: var(--accent-soft); }
 td { font-weight: 600; font-size: 0.95rem; }
-
 .badge-up { background: var(--up-bg); color: var(--up); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; }
 .badge-stable { background: var(--stable-bg); color: var(--stable); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; }
 .badge-down { background: var(--down-bg); color: var(--down); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; }
@@ -296,9 +312,7 @@ td { font-weight: 600; font-size: 0.95rem; }
   background: var(--surface); border-radius: 20px;
   padding: 30px; width: 100%; max-width: 600px;
   box-shadow: var(--shadow-lg); border-top: 4px solid var(--accent);
-  animation: modalIn 0.3s ease;
 }
-@keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .modal-header h3 { font-size: 1.3rem; font-weight: 800; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
@@ -306,7 +320,7 @@ td { font-weight: 600; font-size: 0.95rem; }
 .form-grid input, .contact-input { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
 .form-grid input:focus, .contact-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
-/* ===== تواصل والفريق ===== */
+/* ===== التواصل والفريق ===== */
 .contact-grid, .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 .contact-card, .team-card {
   background: var(--surface); border: 1px solid var(--border);
@@ -322,6 +336,17 @@ td { font-weight: 600; font-size: 0.95rem; }
 #adminPriceEditor th { background: var(--primary); color: #fff; }
 #adminPriceEditor td { padding: 8px; }
 #adminPriceEditor input { padding: 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); width: 100%; }
+
+/* ===== شاشة الصيانة ===== */
+.maintenance-overlay {
+  position: fixed; inset: 0;
+  background: var(--primary);
+  z-index: 99999;
+  display: grid; place-items: center; padding: 20px;
+}
+.maintenance-box { text-align: center; color: #fff; }
+.maintenance-box h1 { font-size: 2.5rem; margin-bottom: 20px; color: var(--accent); }
+.maintenance-box p { font-size: 1.2rem; color: #cbd5e1; max-width: 500px; margin: 0 auto 10px; }
 
 /* ===== أزرار عائمة ===== */
 .float-btn {
@@ -342,6 +367,7 @@ td { font-weight: 600; font-size: 0.95rem; }
   box-shadow: var(--shadow-lg); z-index: 400; font-weight: 700;
 }
 .toast.show { display: flex; animation: toastIn 0.3s ease; }
+@keyframes toastIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
 
 /* ===== الفوتر ===== */
 .footer { border-top: 1px solid var(--border); background: var(--surface); padding: 35px 0; text-align: center; }
@@ -358,71 +384,4 @@ td { font-weight: 600; font-size: 0.95rem; }
   .clock-box { display: none; }
   .topbar-actions input { min-width: 120px; }
   th, td { padding: 10px 12px; font-size: 0.85rem; }
-}
-/* ===== شريط الأخبار المتحرك ===== */
-.news-marquee-container {
-  background: var(--primary);
-  border-radius: 12px;
-  padding: 12px 0;
-  margin-bottom: 20px;
-  overflow: hidden;
-  border-left: 4px solid var(--accent);
-}
-.news-marquee {
-  white-space: nowrap;
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 1rem;
-  padding-right: 100%;
-  animation: marquee 20s linear infinite;
-}
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
-}
-
-/* ===== عداد الزوار ===== */
-.visitor-counter-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 15px 20px;
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1rem;
-  color: var(--muted);
-  box-shadow: var(--shadow);
-}
-.visitor-counter-box strong {
-  color: var(--accent);
-  font-size: 1.4rem;
-  font-weight: 900;
-}
-
-/* ===== شاشة وضع الصيانة ===== */
-.maintenance-overlay {
-  position: fixed;
-  inset: 0;
-  background: var(--primary);
-  z-index: 99999;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
-.maintenance-box {
-  text-align: center;
-  color: #fff;
-}
-.maintenance-box h1 {
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-  color: var(--accent);
-}
-.maintenance-box p {
-  font-size: 1.2rem;
-  color: #cbd5e1;
-  max-width: 500px;
-  margin: 0 auto 10px;
 }
