@@ -1,6 +1,6 @@
-/* ====== EGYOS v8.0 — app.js (النسخة النهائية الشاملة) ====== */
+/* ====== EGYOS v9.0 — app.js (النسخة النهائية) ====== */
 
-const STORAGE_KEY = "egyos_mega_data_v8";
+const STORAGE_KEY = "egyos_mega_data_v9";
 const THEME_KEY = "egyos_theme_v3";
 const USER_KEY = "egyos_user_v3";
 const USERS_LIST_KEY = "egyos_users_list_v3";
@@ -9,11 +9,13 @@ const CONTACT_KEY = "egyos_contacts_v3";
 const TEAM_KEY = "egyos_team_requests_v3";
 const ADMIN_PASS = "hazem2026";
 const SECRET_CODE = "00998877665544332211";
+const MARQUEE_KEY = "egyos_marquee_text";
+const MARQUEE_VISIBLE_KEY = "egyos_marquee_visible";
+const MAINTENANCE_KEY = "egyos_maintenance_mode";
 
 let typedCode = "";
 
-/* ===== تجميع كل البيانات من الملفات في مكان واحد ===== */
-// تأكد إن كل الملفات دي متضافة في index.html قبل app.js
+/* ===== تجميع البيانات ===== */
 const allSectionsData = {
   gold: typeof goldData !== 'undefined' ? goldData : [],
   currency: typeof coinsData !== 'undefined' ? coinsData : [],
@@ -40,13 +42,114 @@ function loadData() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) return JSON.parse(saved);
   } catch(e) {}
-  // لو مفيش بيانات محفوظة، استخدم البيانات الأساسية من الملفات
   return JSON.parse(JSON.stringify(allSectionsData));
 }
 let marketData = loadData();
 
 function saveData() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(marketData));
+}
+
+/* ===== وضع الصيانة ===== */
+function checkMaintenance() {
+  if (localStorage.getItem(MAINTENANCE_KEY) === "true") {
+    const screen = document.getElementById("maintenanceScreen");
+    if (screen) screen.style.display = "grid";
+  }
+}
+
+function toggleMaintenance() {
+  const isMaintenance = localStorage.getItem(MAINTENANCE_KEY) === "true";
+  const newMode = !isMaintenance;
+  localStorage.setItem(MAINTENANCE_KEY, newMode ? "true" : "false");
+  
+  const btn = document.getElementById("maintenanceToggleBtn");
+  const status = document.getElementById("maintenanceStatus");
+  
+  if (newMode) {
+    if (btn) { btn.textContent = "إيقاف وضع الصيانة"; btn.style.background = "#059669"; }
+    if (status) { status.textContent = "الموقع في وضع الصيانة الآن."; status.style.color = "#dc2626"; }
+    showToast("🛠️ تم تفعيل وضع الصيانة");
+    checkMaintenance();
+  } else {
+    if (btn) { btn.textContent = "تفعيل وضع الصيانة"; btn.style.background = "#dc2626"; }
+    if (status) { status.textContent = "الموقع شغال حالياً."; status.style.color = "#059669"; }
+    const screen = document.getElementById("maintenanceScreen");
+    if (screen) screen.style.display = "none";
+    showToast("✅ تم إيقاف وضع الصيانة");
+  }
+}
+
+/* ===== شريط الأخبار ===== */
+function updateMarquee() {
+  const input = document.getElementById("adminMarqueeInput");
+  if (!input) return;
+  const text = input.value.trim();
+  if (!text) return;
+  
+  localStorage.setItem(MARQUEE_KEY, text);
+  localStorage.setItem(MARQUEE_VISIBLE_KEY, "true");
+  applyMarquee();
+  showToast("✅ تم تحديث شريط الأخبار");
+}
+
+function toggleMarqueeVisibility() {
+  const isVisible = localStorage.getItem(MARQUEE_VISIBLE_KEY) === "true";
+  localStorage.setItem(MARQUEE_VISIBLE_KEY, isVisible ? "false" : "true");
+  applyMarquee();
+}
+
+function applyMarquee() {
+  const container = document.getElementById("marqueeContainer");
+  const textEl = document.getElementById("marqueeText");
+  if (!container || !textEl) return;
+  
+  const text = localStorage.getItem(MARQUEE_KEY) || "أهلاً بكم في EGYOS — أكبر مجلة أسعار في مصر";
+  const isVisible = localStorage.getItem(MARQUEE_VISIBLE_KEY) === "true";
+  
+  textEl.textContent = text;
+  container.style.display = isVisible ? "block" : "none";
+  
+  const status = document.getElementById("marqueeStatus");
+  if (status) {
+    status.textContent = isVisible ? "الشريط ظاهر الآن" : "الشريط مخفي حالياً";
+    status.style.color = isVisible ? "#059669" : "#6b7280";
+  }
+}
+
+/* ===== عداد الزوار ===== */
+function updateVisitors() {
+  let lastVisit = localStorage.getItem("egyos_last_visit_date");
+  let today = new Date().toDateString();
+  let v = parseInt(localStorage.getItem(VISIT_KEY) || "0");
+
+  if (lastVisit !== today) {
+    v++;
+    localStorage.setItem(VISIT_KEY, v);
+    localStorage.setItem("egyos_last_visit_date", today);
+  }
+  
+  const elHome = document.getElementById("visitorCountHome");
+  const elHero = document.getElementById("visitorCount");
+  const elAdmin = document.getElementById("adminVisitorInput");
+  
+  if (elHome) elHome.textContent = v.toLocaleString("ar-EG");
+  if (elHero) elHero.textContent = v.toLocaleString("ar-EG");
+  if (elAdmin) elAdmin.value = v;
+  
+  const status = document.getElementById("visitorStatus");
+  if (status) status.textContent = `العداد الحالي: ${v}`;
+}
+
+function updateVisitorCount() {
+  const input = document.getElementById("adminVisitorInput");
+  if (!input) return;
+  const val = parseInt(input.value);
+  if (isNaN(val)) return;
+  
+  localStorage.setItem(VISIT_KEY, val);
+  updateVisitors();
+  showToast("✅ تم تحديث عداد الزوار");
 }
 
 /* ===== دوال مساعدة ===== */
@@ -66,22 +169,7 @@ function showToast(text) {
 }
 function closeToast() { document.getElementById("welcomeToast")?.classList.remove("show"); }
 
-/* ===== عداد الزوار (زيارة واحدة كل يوم) ===== */
-function updateVisitors() {
-  let lastVisit = localStorage.getItem("egyos_last_visit_date");
-  let today = new Date().toDateString();
-  let v = parseInt(localStorage.getItem(VISIT_KEY) || "0");
-
-  if (lastVisit !== today) {
-    v++;
-    localStorage.setItem(VISIT_KEY, v);
-    localStorage.setItem("egyos_last_visit_date", today);
-  }
-  const el = document.getElementById("visitorCount");
-  if (el) el.textContent = v.toLocaleString("ar-EG");
-}
-
-/* ===== رسم الجداول (ديناميكي) ===== */
+/* ===== رسم الجداول ===== */
 function renderTable(sectionKey, tableBodyId, updateNoteId) {
   const tb = document.getElementById(tableBodyId);
   if (!tb) return;
@@ -89,10 +177,7 @@ function renderTable(sectionKey, tableBodyId, updateNoteId) {
   const data = marketData[sectionKey] || [];
   
   tb.innerHTML = data.map((item, index) => {
-    // كل سطر هياخد ID عشان نقدر نعدله
-    let rowHtml = `<tr data-section="${sectionKey}" data-index="${index}">`;
-    
-    // لو البيانات فيها buy/sell (زي الذهب والعملات)
+    let rowHtml = `<tr>`;
     if (item.buy !== undefined && item.sell !== undefined) {
       const statusClass = item.status === "up" ? "badge-up" : item.status === "down" ? "badge-down" : "badge-stable";
       rowHtml += `
@@ -100,34 +185,23 @@ function renderTable(sectionKey, tableBodyId, updateNoteId) {
         <td>${item.buy}</td>
         <td>${item.sell}</td>
         <td><span class="${statusClass}">${item.statusText || "مستقر"}</span></td>`;
-    } 
-    // لو البيانات فيها farm/consumer (زي الدواجن)
-    else if (item.farm !== undefined && item.consumer !== undefined) {
+    } else if (item.farm !== undefined && item.consumer !== undefined) {
       rowHtml += `
         <td>${item.name}</td>
         <td>${item.farm}</td>
         <td>${item.consumer}</td>
         <td>${item.unit}</td>`;
-    }
-    // لو البيانات فيها price/unit (زي اللحوم والخضروات)
-    else {
+    } else {
       rowHtml += `
         <td>${item.name}</td>
         <td>${item.price}</td>
         <td>${item.unit}</td>`;
     }
-    
     rowHtml += `</tr>`;
     return rowHtml;
   }).join("");
-
-  if (updateNoteId) {
-    const noteEl = document.getElementById(updateNoteId);
-    if (noteEl) noteEl.textContent = "آخر تحديث: " + (localStorage.getItem("egyos_last_update_date") || "قريباً");
-  }
 }
 
-/* ===== دالة شاملة لرسم كل الجداول ===== */
 function renderAllTables() {
   renderTable('gold', 'goldTableBody', 'goldUpdateNote');
   renderTable('currency', 'currencyTableBody', 'currencyUpdateNote');
@@ -148,7 +222,7 @@ function renderAllTables() {
   renderTable('dairy', 'dairyTableBody', 'dairyUpdateNote');
 }
 
-/* ===== رسم المؤشرات (Ticker) ===== */
+/* ===== المؤشرات ===== */
 function renderTicker() {
   const grid = document.getElementById("homeTickerGrid");
   if (!grid) return;
@@ -165,25 +239,7 @@ function renderTicker() {
     <div class="ticker-card" onclick="switchSite('building')"><span class="ticker-label">حديد عز</span><strong class="ticker-val">${steel ? steel.price : "—"}</strong><span class="ticker-sub">عرض مواد البناء ←</span></div>`;
 }
 
-/* ===== عرض المواقع ===== */
-function renderSites(list) {
-  const grid = document.getElementById("sitesGrid");
-  if (!grid) return;
-  const count = document.getElementById("sitesCount");
-  grid.innerHTML = "";
-  if (count) count.textContent = `عدد الأقسام: ${list.length}`;
-  
-  list.forEach(site => {
-    const card = document.createElement("div");
-    card.className = "site-card";
-    const action = site.external
-      ? `<a href="${site.url}" target="_blank" class="site-action">فتح الموقع ↗</a>`
-      : `<button class="site-action" onclick="switchSite('${site.target}')">دخول ←</button>`;
-    card.innerHTML = `<div><span class="site-tag">${site.category}</span><h4>${site.name}</h4><p>${site.desc}</p></div>${action}`;
-    grid.appendChild(card);
-  });
-}
-
+/* ===== المواقع ===== */
 const egyosSites = [
   { name: "EGYOS Gold | الذهب والفضة", category: "أسواق ومعادن", desc: "أسعار أعيرة الذهب والفضة.", target: "gold", external: false },
   { name: "EGYOS FX | أسعار العملات", category: "بنوك وصرف", desc: "أسعار 50 عملة مقابل الجنيه.", target: "currency", external: false },
@@ -205,6 +261,24 @@ const egyosSites = [
   { name: "تواصل معنا", category: "دعم", desc: "راسلنا واقترح.", target: "contact", external: false },
   { name: "فريق EGYOS", category: "عن المشروع", desc: "تعرّف على الفريق.", target: "team", external: false }
 ];
+
+function renderSites(list) {
+  const grid = document.getElementById("sitesGrid");
+  if (!grid) return;
+  const count = document.getElementById("sitesCount");
+  grid.innerHTML = "";
+  if (count) count.textContent = `عدد الأقسام: ${list.length}`;
+  
+  list.forEach(site => {
+    const card = document.createElement("div");
+    card.className = "site-card";
+    const action = site.external
+      ? `<a href="${site.url}" target="_blank" class="site-action">فتح الموقع ↗</a>`
+      : `<button class="site-action" onclick="switchSite('${site.target}')">دخول ←</button>`;
+    card.innerHTML = `<div><span class="site-tag">${site.category}</span><h4>${site.name}</h4><p>${site.desc}</p></div>${action}`;
+    grid.appendChild(card);
+  });
+}
 
 /* ===== التنقل ===== */
 function switchSite(siteKey) {
@@ -248,7 +322,6 @@ function switchSite(siteKey) {
   localStorage.setItem("egyos_last_site", siteKey);
 }
 
-/* ===== البحث ===== */
 function filterSites() {
   const q = document.getElementById("globalSearch").value.trim().toLowerCase();
   if (!document.getElementById("site-home").classList.contains("active")) switchSite("home");
@@ -275,32 +348,7 @@ function updateClock() {
   el.textContent = `${String(cairo.getHours()).padStart(2,"0")}:${String(cairo.getMinutes()).padStart(2,"0")}:${String(cairo.getSeconds()).padStart(2,"0")}`;
 }
 
-/* ===== تسجيل الدخول ===== */
-function mandatoryLogin() {
-  const name = document.getElementById("mandName").value.trim();
-  const email = document.getElementById("mandEmail").value.trim();
-  const pass = document.getElementById("mandPassword").value;
-  const msg = document.getElementById("mandMessage");
-
-  if (!name || !email || !pass) { msg.textContent = "❌ املأ كل الحقول"; msg.style.color = "#c62828"; return; }
-  if (!email.includes("@")) { msg.textContent = "❌ بريد إلكتروني غير صالح"; msg.style.color = "#c62828"; return; }
-  if (pass.length < 4) { msg.textContent = "❌ كلمة المرور 4 أحرف على الأقل"; msg.style.color = "#c62828"; return; }
-
-  const users = getUsers();
-  users.push({ name, email, date: new Date().toLocaleString("ar-EG") });
-  saveUsers(users);
-  localStorage.setItem(USER_KEY, JSON.stringify({ name, email, date: new Date().toISOString() }));
-
-  msg.textContent = `✅ أهلاً ${name}! جاري الدخول...`;
-  msg.style.color = "#2e7d32";
-
-  setTimeout(() => {
-    document.getElementById("mandatoryAuth").style.display = "none";
-    document.getElementById("loginBtn").textContent = `👤 ${name}`;
-    showToast(`أهلاً بيك يا ${name}! 🇪🇬`);
-  }, 1200);
-}
-
+/* ===== تسجيل الدخول (الاختياري) ===== */
 function openAuthModal() {
   const user = localStorage.getItem(USER_KEY);
   if (user) { showToast(`أهلاً ${JSON.parse(user).name}! أنت مسجل بالفعل.`); return; }
@@ -330,7 +378,7 @@ function doRegister() {
   msg.style.color = "#2e7d32";
 }
 
-/* ===== التواصل (3 رسائل) ===== */
+/* ===== التواصل ===== */
 function sendMessage() {
   const name = document.getElementById("contactName").value.trim();
   const email = document.getElementById("contactEmail").value.trim();
@@ -379,7 +427,7 @@ function submitTeamRequest() {
   document.getElementById("teamMessage").value = "";
 }
 
-/* ===== لوحة المسؤول (التحكم في الأسعار) ===== */
+/* ===== لوحة المسؤول ===== */
 function adminLogin() {
   const pass = document.getElementById("adminPass").value;
   const status = document.getElementById("adminStatus");
@@ -389,9 +437,9 @@ function adminLogin() {
     localStorage.setItem("egyos_admin_logged", "true");
     
     document.getElementById("adminData").style.display = "block";
-    document.getElementById("adminLoginForm").style.display = "none"; // أخفاء فورم الدخول
+    document.getElementById("adminLoginForm").style.display = "none";
     
-    // عرض المستخدمين
+    // تحميل البيانات في اللوحة
     const users = getUsers();
     const tb = document.getElementById("adminUsersTable");
     if (users.length === 0) {
@@ -400,13 +448,27 @@ function adminLogin() {
       tb.innerHTML = users.map((u, i) => `<tr><td>${i+1}</td><td>${u.name}</td><td>${u.email}</td><td>${u.date}</td></tr>`).join("");
     }
 
-    // عرض طلبات الفريق
     const requests = JSON.parse(localStorage.getItem(TEAM_KEY) || "[]");
     const teamTb = document.getElementById("adminTeamTable");
     if (requests.length === 0) {
       teamTb.innerHTML = `<tr><td colspan="4" style="text-align:center;">لا توجد طلبات انضمام بعد</td></tr>`;
     } else {
       teamTb.innerHTML = requests.map((r, i) => `<tr><td>${i+1}</td><td>${r.name}</td><td>${r.email}</td><td>${r.role}</td></tr>`).join("");
+    }
+
+    // تحميل حالة الشريط والعداد والصيانة
+    const marqueeInput = document.getElementById("adminMarqueeInput");
+    if (marqueeInput) marqueeInput.value = localStorage.getItem(MARQUEE_KEY) || "";
+    updateVisitors();
+    
+    const maintBtn = document.getElementById("maintenanceToggleBtn");
+    const maintStatus = document.getElementById("maintenanceStatus");
+    if (localStorage.getItem(MAINTENANCE_KEY) === "true") {
+      if (maintBtn) { maintBtn.textContent = "إيقاف وضع الصيانة"; maintBtn.style.background = "#059669"; }
+      if (maintStatus) { maintStatus.textContent = "الموقع في وضع الصيانة الآن."; maintStatus.style.color = "#dc2626"; }
+    } else {
+      if (maintBtn) { maintBtn.textContent = "تفعيل وضع الصيانة"; maintBtn.style.background = "#dc2626"; }
+      if (maintStatus) { maintStatus.textContent = "الموقع شغال حالياً."; maintStatus.style.color = "#059669"; }
     }
   } else {
     status.textContent = "❌ كلمة المرور غلط";
@@ -416,18 +478,14 @@ function adminLogin() {
   }
 }
 
-/* ===== فتح نافذة تعديل الأسعار من لوحة المسؤول ===== */
+/* ===== إدارة الأسعار من لوحة المسؤول ===== */
 function adminManagePrices() {
   const select = document.getElementById("adminPriceSection");
   const section = select.value;
-  
   let html = "";
   const data = marketData[section];
   
-  if (!data) {
-    document.getElementById("adminPriceEditor").innerHTML = "لا توجد بيانات في هذا القسم";
-    return;
-  }
+  if (!data) { document.getElementById("adminPriceEditor").innerHTML = "لا توجد بيانات"; return; }
   
   html += `<table style="width:100%; border-collapse:collapse; margin-top:10px;">`;
   html += `<tr><th>الاسم</th><th>السعر 1</th><th>السعر 2</th><th>الوحدة / الحالة</th><th>حذف</th></tr>`;
@@ -460,7 +518,6 @@ function adminManagePrices() {
   document.getElementById("adminPriceEditor").innerHTML = html;
 }
 
-/* ===== حفظ الأسعار المعدلة ===== */
 function saveSectionPrices(section) {
   const data = marketData[section];
   const items = [];
@@ -468,7 +525,6 @@ function saveSectionPrices(section) {
   for (let i = 0; i < data.length; i++) {
     const name = document.getElementById(`edit_name_${i}`)?.value;
     if (name === undefined) continue;
-    
     let item = { name };
     
     if (data[i].buy !== undefined) {
@@ -484,36 +540,31 @@ function saveSectionPrices(section) {
       item.price = document.getElementById(`edit_price_${i}`)?.value;
       item.unit = document.getElementById(`edit_unit_${i}`)?.value;
     }
-    
     items.push(item);
   }
   
   marketData[section] = items;
   saveData();
   renderAllTables();
-  showToast("✅ تم حفظ التعديلات بنجاح!");
+  showToast("✅ تم حفظ التعديلات!");
 }
 
-/* ===== حذف عنصر ===== */
 function deletePriceItem(section, index) {
   if (confirm("هل أنت متأكد من حذف هذا العنصر؟")) {
     marketData[section].splice(index, 1);
     saveData();
-    adminManagePrices(); // إعادة عرض الجدول
+    adminManagePrices();
     renderAllTables();
     showToast("🗑️ تم الحذف");
   }
 }
 
-/* ===== إضافة عنصر جديد ===== */
 function addNewItem() {
   const section = document.getElementById("adminPriceSection").value;
   const name = prompt("اسم العنصر الجديد:");
   if (!name) return;
   
   let newItem = { name };
-  const currentData = marketData[section] || [];
-  
   if (section === 'gold' || section === 'currency') {
     newItem.buy = prompt("سعر الشراء:") || "0";
     newItem.sell = prompt("سعر البيع:") || "0";
@@ -540,8 +591,8 @@ function addNewItem() {
 function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
 function handleScroll() {
   const btn = document.getElementById("backToTop");
-  if (window.scrollY > 400) btn.classList.add("show");
-  else btn.classList.remove("show");
+  if (window.scrollY > 400) btn?.classList.add("show");
+  else btn?.classList.remove("show");
 }
 
 function closeModalOnBackdrop(e, id) {
@@ -559,6 +610,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderAllTables();
   renderTicker();
   renderSites(egyosSites);
+  checkMaintenance();
+  applyMarquee();
   
   updateClock();
   setInterval(updateClock, 1000);
@@ -567,13 +620,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const user = localStorage.getItem(USER_KEY);
   if (user) {
-    const mand = document.getElementById("mandatoryAuth");
-    if (mand) mand.style.display = "none";
     const lBtn = document.getElementById("loginBtn");
     if (lBtn) lBtn.textContent = `👤 ${JSON.parse(user).name}`;
-  } else {
-    const mand = document.getElementById("mandatoryAuth");
-    if (mand) mand.style.display = "grid";
   }
 
   const last = localStorage.getItem("egyos_last_site");
@@ -589,10 +637,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if ((e.ctrlKey || e.metaKey) && e.key === "k") { e.preventDefault(); document.getElementById("globalSearch")?.focus(); }
     if (e.key === "Escape") {
       document.getElementById("authModal")?.classList.remove("open");
-      document.getElementById("priceModal")?.classList.remove("open");
     }
     
-    // الكود السري
     if (e.key.length === 1 && !isNaN(e.key)) {
       typedCode += e.key;
       if (typedCode.length > SECRET_CODE.length) typedCode = typedCode.slice(-SECRET_CODE.length);
@@ -604,5 +650,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  console.log("%c🇪🇬 EGYOS v8.0 — لوحة التحكم الشاملة جاهزة!", "color:#e11d48;font-size:16px;font-weight:bold;");
+  console.log("%c🇪🇬 EGYOS v9.0 — جاهز!", "color:#d4af37;font-size:16px;font-weight:bold;");
 });
