@@ -1,13 +1,13 @@
-/* ====== EGYOS v5.0 — app.js (أساس مجلة الأسعار) ====== */
+/* ====== EGYOS v5.1 — app.js (بيانات موسعة وأقسام جديدة) ====== */
 
-const STORAGE_KEY = "egyos_prices_v5";
+const STORAGE_KEY = "egyos_prices_v6";
 const THEME_KEY = "egyos_theme_v3";
 const USER_KEY = "egyos_user_v3";
 const USERS_LIST_KEY = "egyos_users_list_v3";
 const VISIT_KEY = "egyos_visits_v3";
 const CONTACT_KEY = "egyos_contacts_v3";
-const ADMIN_PASS = "hazem2026"; // كلمة مرور المسؤول
-const SECRET_CODE = "00998877665544332211"; // الكود السري
+const ADMIN_PASS = "hazem2026";
+const SECRET_CODE = "00998877665544332211";
 
 let typedCode = "";
 
@@ -20,7 +20,7 @@ function getRecentDate(daysAgo) {
   return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
 }
 
-/* ===== البيانات الأساسية للـ 10 أقسام ===== */
+/* ===== البيانات الموسعة ===== */
 const defaultMarketData = {
   lastUpdated: "التحديث اليومي",
   
@@ -31,7 +31,9 @@ const defaultMarketData = {
     { name: "ذهب عيار 18", buy: "3,222 ج.م", sell: "3,240 ج.م", status: "stable", statusText: "مستقر" },
     { name: "ذهب عيار 14", buy: "2,506 ج.م", sell: "2,520 ج.م", status: "stable", statusText: "مستقر" },
     { name: "الجنيه الذهب (8 جرام)", buy: "30,080 ج.م", sell: "30,240 ج.م", status: "up", statusText: "مرتفع" },
-    { name: "فضة عيار 925", buy: "40 ج.م", sell: "42 ج.م", status: "stable", statusText: "مستقر" }
+    { name: "فضة عيار 925", buy: "40 ج.م", sell: "42 ج.م", status: "stable", statusText: "مستقر" },
+    { name: "أونصة الذهب", buy: "135,000 ج.م", sell: "136,000 ج.م", status: "up", statusText: "مرتفع" },
+    { name: "أونصة الفضة", buy: "1,200 ج.م", sell: "1,220 ج.م", status: "stable", statusText: "مستقر" }
   ],
 
   // 2. العملات
@@ -41,10 +43,12 @@ const defaultMarketData = {
     { name: "الجنيه الإسترليني", code: "GBP", buy: "62.40 ج.م", sell: "62.75 ج.م" },
     { name: "الريال السعودي", code: "SAR", buy: "13.19 ج.م", sell: "13.23 ج.م" },
     { name: "الدرهم الإماراتي", code: "AED", buy: "13.48 ج.م", sell: "13.52 ج.م" },
-    { name: "الدينار الكويتي", code: "KWD", buy: "160.80 ج.م", sell: "161.40 ج.م" }
+    { name: "الدينار الكويتي", code: "KWD", buy: "160.80 ج.م", sell: "161.40 ج.م" },
+    { name: "الدينار البحريني", code: "BHD", buy: "131.00 ج.م", sell: "131.50 ج.م" },
+    { name: "الريال القطري", code: "QAR", buy: "13.60 ج.م", sell: "13.65 ج.م" }
   ],
 
-  // 3. الدواجن والبيض (أكثر من 20 نوع)
+  // 3. الدواجن (أكثر من 20 نوع)
   poultry: [
     { name: "فراخ بيضاء", farm: "78 ج.م", consumer: "86 - 90 ج.م", unit: "كيلو" },
     { name: "فراخ ساسو", farm: "92 ج.م", consumer: "100 - 105 ج.م", unit: "كيلو" },
@@ -67,7 +71,7 @@ const defaultMarketData = {
     { name: "بيض سمان", farm: "50 ج.م", consumer: "60 ج.م", unit: "طبق 20" }
   ],
 
-  // 4. اللحوم الحمراء
+  // 4. اللحوم
   meat: [
     { name: "لحم بقري كندوز", price: "400 ج.م", unit: "كيلو" },
     { name: "لحم بقري بلدي", price: "450 ج.م", unit: "كيلو" },
@@ -89,7 +93,7 @@ const defaultMarketData = {
     { name: "سالمون", price: "350 ج.م", unit: "كيلو" }
   ],
 
-  // 6. الخضروات والفاكهة
+  // 6. الخضروات (أكثر من 20 نوع)
   veggies: [
     { name: "طماطم", price: "12 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" },
     { name: "بطاطس", price: "15 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
@@ -98,7 +102,15 @@ const defaultMarketData = {
     { name: "جزر", price: "14 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
     { name: "ليمون", price: "25 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" },
     { name: "موز", price: "35 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
-    { name: "تفاح", price: "65 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" }
+    { name: "تفاح", price: "65 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" },
+    { name: "باذنجان", price: "12 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
+    { name: "كوسة", price: "10 ج.م", unit: "كيلو", status: "down", statusText: "منخفض" },
+    { name: "فلفل أخضر", price: "15 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" },
+    { name: "ملوخية", price: "20 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
+    { name: "سبانخ", price: "15 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
+    { name: "فراولة", price: "45 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" },
+    { name: "برتقال", price: "20 ج.م", unit: "كيلو", status: "stable", statusText: "مستقر" },
+    { name: "عنب", price: "40 ج.م", unit: "كيلو", status: "up", statusText: "مرتفع" }
   ],
 
   // 7. السلع الغذائية
@@ -136,10 +148,83 @@ const defaultMarketData = {
     { name: "فلتر هواء", price: "150 ج.م", unit: "قطعة" },
     { name: "بطارية سيارة", price: "1,500 ج.م", unit: "بطارية" },
     { name: "إطار مقاس 15", price: "2,000 ج.م", unit: "إطار" }
+  ],
+
+  // ===== الأقسام الجديدة (الـ 10 التانيين) =====
+  
+  // 11. الأعلاف
+  feeds: [
+    { name: "ذرة صفراء", price: "12,000 ج.م", unit: "طن" },
+    { name: "صويا", price: "25,000 ج.م", unit: "طن" },
+    { name: "نخالة", price: "8,500 ج.م", unit: "طن" },
+    { name: "علف تسمين", price: "15,000 ج.م", unit: "طن" }
+  ],
+
+  // 12. الأسمدة والمبيدات
+  fertilizer: [
+    { name: "يوريا", price: "12,500 ج.م", unit: "طن" },
+    { name: "سماد سوبر فوسفات", price: "9,000 ج.م", unit: "طن" },
+    { name: "مبيد حشري", price: "450 ج.م", unit: "لتر" }
+  ],
+
+  // 13. الأدوية
+  medicine: [
+    { name: "باراسيتامول", price: "25 ج.م", unit: "شريط" },
+    { name: "فيتامين سي", price: "40 ج.م", unit: "علبة" },
+    { name: "كمامات طبية", price: "50 ج.م", unit: "علبة 50" }
+  ],
+
+  // 14. مستلزمات المدارس
+  school: [
+    { name: "كشكول 60 ورقة", price: "15 ج.م", unit: "كشكول" },
+    { name: "قلم جاف", price: "5 ج.م", unit: "قلم" },
+    { name: "شنطة مدرسية", price: "250 ج.م", unit: "شنطة" }
+  ],
+
+  // 15. الأجهزة الكهربائية
+  appliances: [
+    { name: "بوتاجاز 5 شعلة", price: "12,000 ج.م", unit: "بوتاجاز" },
+    { name: "تلاجة 16 قدم", price: "25,000 ج.م", unit: "تلاجة" },
+    { name: "غسالة أطباق", price: "18,000 ج.م", unit: "غسالة" }
+  ],
+
+  // 16. الإلكترونيات
+  electronics: [
+    { name: "آيفون 15", price: "60,000 ج.م", unit: "موبايل" },
+    { name: "سامسونج S24", price: "45,000 ج.م", unit: "موبايل" },
+    { name: "شاشة 55 بوصة", price: "20,000 ج.م", unit: "شاشة" }
+  ],
+
+  // 17. الأثاث
+  furniture: [
+    { name: "غرفة نوم", price: "35,000 ج.م", unit: "غرفة" },
+    { name: "سفرة 6 أفراد", price: "25,000 ج.م", unit: "سفرة" },
+    { name: "أنتريه", price: "20,000 ج.م", unit: "أنتريه" }
+  ],
+
+  // 18. الملابس
+  clothes: [
+    { name: "تيشيرت رجالي", price: "150 ج.م", unit: "قطعة" },
+    { name: "بنطلون جينز", price: "350 ج.م", unit: "قطعة" },
+    { name: "فستان حريمي", price: "500 ج.م", unit: "قطعة" }
+  ],
+
+  // 19. مستحضرات التجميل
+  cosmetics: [
+    { name: "كريم مرطب", price: "120 ج.م", unit: "علبة" },
+    { name: "عطر رجالي", price: "800 ج.م", unit: "زجاجة" },
+    { name: "شامبو", price: "90 ج.م", unit: "زجاجة" }
+  ],
+
+  // 20. الخدمات الرقمية
+  digital: [
+    { name: "باقة إنترنت 100 جيجا", price: "200 ج.م", unit: "باقة" },
+    { name: "اشتراك نتفليكس", price: "165 ج.م", unit: "شهر" },
+    { name: "شحن موبايل 100 جنيه", price: "100 ج.م", unit: "شحن" }
   ]
 };
 
-/* ===== قائمة الأقسام ===== */
+/* ===== قائمة الأقسام (20 قسم) ===== */
 const egyosSites = [
   { name: "EGYOS Gold | الذهب والفضة", category: "أسواق ومعادن", desc: "أسعار أعيرة الذهب والجنيه الذهب والفضة.", target: "gold", external: false },
   { name: "EGYOS FX | أسعار العملات", category: "بنوك وصرف", desc: "أسعار الدولار واليورو والريال مقابل الجنيه.", target: "currency", external: false },
@@ -151,6 +236,16 @@ const egyosSites = [
   { name: "EGYOS Build | مواد البناء", category: "مواد بناء", desc: "أسعار الحديد والأسمنت والرمل والطوب.", target: "building", external: false },
   { name: "EGYOS Energy | الوقود والطاقة", category: "طاقة وبترول", desc: "أسعار البنزين والسولار والبوتاجاز.", target: "fuel", external: false },
   { name: "EGYOS Auto | قطع غيار السيارات", category: "سيارات", desc: "أسعار الزيوت والإطارات والبطاريات.", target: "cars", external: false },
+  { name: "EGYOS Feed | الأعلاف", category: "أعلاف", desc: "أسعار الذرة والصويا والنخالة.", target: "feeds", external: false },
+  { name: "EGYOS Agri | الأسمدة والمبيدات", category: "زراعة", desc: "أسعار اليوريا والفوسفات والمبيدات.", target: "fertilizer", external: false },
+  { name: "EGYOS Med | الأدوية والمستلزمات", category: "صحة", desc: "أسعار الأدوية والمستلزمات الطبية.", target: "medicine", external: false },
+  { name: "EGYOS School | مستلزمات المدارس", category: "تعليم", desc: "أسعار الكشاكيل والشنط والأقلام.", target: "school", external: false },
+  { name: "EGYOS Home | الأجهزة الكهربائية", category: "أجهزة", desc: "أسعار البوتاجاز والثلاجة والغسالة.", target: "appliances", external: false },
+  { name: "EGYOS Tech | الإلكترونيات", category: "تكنولوجيا", desc: "أسعار الموبايلات والشاشات.", target: "electronics", external: false },
+  { name: "EGYOS Furniture | الأثاث", category: "أثاث", desc: "أسعار غرف النوم والسفرة والأنتريه.", target: "furniture", external: false },
+  { name: "EGYOS Fashion | الملابس", category: "أزياء", desc: "أسعار الملابس الرجالية والنسائية.", target: "clothes", external: false },
+  { name: "EGYOS Beauty | مستحضرات التجميل", category: "تجميل", desc: "أسعار العطور والكريمات والشامبو.", target: "cosmetics", external: false },
+  { name: "EGYOS Digital | الخدمات الرقمية", category: "رقمنة", desc: "أسعار الإنترنت ونتفليكس وشحن الموبايل.", target: "digital", external: false },
   { name: "تواصل معنا", category: "دعم", desc: "راسلنا واقترح.", target: "contact", external: false },
   { name: "فريق EGYOS", category: "عن المشروع", desc: "تعرّف على الفريق.", target: "team", external: false }
 ];
@@ -183,7 +278,7 @@ function showToast(text) {
 }
 function closeToast() { document.getElementById("welcomeToast").classList.remove("show"); }
 
-/* ===== عرض الجداول (الـ 10 أقسام) ===== */
+/* ===== عرض الجداول ===== */
 function renderGold() {
   document.getElementById("goldTableBody").innerHTML = marketData.gold.map(g => `
     <tr><td>${g.name}</td><td>${g.buy}</td><td>${g.sell}</td><td><span class="badge-${g.status}">${g.statusText}</span></td></tr>`).join("");
@@ -233,6 +328,58 @@ function renderCars() {
   document.getElementById("carsTableBody").innerHTML = marketData.cars.map(c => `
     <tr><td>${c.name}</td><td>${c.price}</td><td>${c.unit}</td></tr>`).join("");
   document.getElementById("carsUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+
+/* ===== عرض الأقسام الجديدة (11-20) ===== */
+function renderFeeds() {
+  document.getElementById("feedsTableBody").innerHTML = marketData.feeds.map(f => `
+    <tr><td>${f.name}</td><td>${f.price}</td><td>${f.unit}</td></tr>`).join("");
+  document.getElementById("feedsUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderFertilizer() {
+  document.getElementById("fertilizerTableBody").innerHTML = marketData.fertilizer.map(f => `
+    <tr><td>${f.name}</td><td>${f.price}</td><td>${f.unit}</td></tr>`).join("");
+  document.getElementById("fertilizerUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderMedicine() {
+  document.getElementById("medicineTableBody").innerHTML = marketData.medicine.map(m => `
+    <tr><td>${m.name}</td><td>${m.price}</td><td>${m.unit}</td></tr>`).join("");
+  document.getElementById("medicineUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderSchool() {
+  document.getElementById("schoolTableBody").innerHTML = marketData.school.map(s => `
+    <tr><td>${s.name}</td><td>${s.price}</td><td>${s.unit}</td></tr>`).join("");
+  document.getElementById("schoolUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderAppliances() {
+  document.getElementById("appliancesTableBody").innerHTML = marketData.appliances.map(a => `
+    <tr><td>${a.name}</td><td>${a.price}</td><td>${a.unit}</td></tr>`).join("");
+  document.getElementById("appliancesUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderElectronics() {
+  document.getElementById("electronicsTableBody").innerHTML = marketData.electronics.map(e => `
+    <tr><td>${e.name}</td><td>${e.price}</td><td>${e.unit}</td></tr>`).join("");
+  document.getElementById("electronicsUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderFurniture() {
+  document.getElementById("furnitureTableBody").innerHTML = marketData.furniture.map(f => `
+    <tr><td>${f.name}</td><td>${f.price}</td><td>${f.unit}</td></tr>`).join("");
+  document.getElementById("furnitureUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderClothes() {
+  document.getElementById("clothesTableBody").innerHTML = marketData.clothes.map(c => `
+    <tr><td>${c.name}</td><td>${c.price}</td><td>${c.unit}</td></tr>`).join("");
+  document.getElementById("clothesUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderCosmetics() {
+  document.getElementById("cosmeticsTableBody").innerHTML = marketData.cosmetics.map(c => `
+    <tr><td>${c.name}</td><td>${c.price}</td><td>${c.unit}</td></tr>`).join("");
+  document.getElementById("cosmeticsUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
+}
+function renderDigital() {
+  document.getElementById("digitalTableBody").innerHTML = marketData.digital.map(d => `
+    <tr><td>${d.name}</td><td>${d.price}</td><td>${d.unit}</td></tr>`).join("");
+  document.getElementById("digitalUpdateNote").textContent = "آخر تحديث: " + marketData.lastUpdated;
 }
 
 function renderTicker() {
@@ -287,6 +434,16 @@ function switchSite(siteKey) {
     building: { t: "EGYOS Build", s: "مواد البناء" },
     fuel: { t: "EGYOS Energy", s: "الوقود والطاقة" },
     cars: { t: "EGYOS Auto", s: "قطع غيار السيارات" },
+    feeds: { t: "EGYOS Feed", s: "الأعلاف" },
+    fertilizer: { t: "EGYOS Agri", s: "الأسمدة والمبيدات" },
+    medicine: { t: "EGYOS Med", s: "الأدوية والمستلزمات" },
+    school: { t: "EGYOS School", s: "مستلزمات المدارس" },
+    appliances: { t: "EGYOS Home", s: "الأجهزة الكهربائية" },
+    electronics: { t: "EGYOS Tech", s: "الإلكترونيات" },
+    furniture: { t: "EGYOS Furniture", s: "الأثاث" },
+    clothes: { t: "EGYOS Fashion", s: "الملابس" },
+    cosmetics: { t: "EGYOS Beauty", s: "مستحضرات التجميل" },
+    digital: { t: "EGYOS Digital", s: "الخدمات الرقمية" },
     contact: { t: "تواصل معنا", s: "الدعم والاقتراحات" },
     admin: { t: "لوحة المسؤول", s: "الإدارة" },
     team: { t: "فريق EGYOS", s: "الفريق" }
@@ -493,6 +650,8 @@ function updateVisitors() {
 function renderAll() {
   renderGold(); renderCurrency(); renderPoultry(); renderMeat(); renderFish();
   renderVeggies(); renderGoods(); renderBuilding(); renderFuel(); renderCars();
+  renderFeeds(); renderFertilizer(); renderMedicine(); renderSchool(); renderAppliances();
+  renderElectronics(); renderFurniture(); renderClothes(); renderCosmetics(); renderDigital();
   renderTicker();
   renderSites(egyosSites);
   document.getElementById("lastUpdateBadge").textContent = "آخر تحديث: " + marketData.lastUpdated;
@@ -546,5 +705,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  console.log("%c🇪🇬 EGYOS v5.0 — مجلة الأسعار جاهزة!", "color:#c99a3f;font-size:16px;font-weight:bold;");
+  console.log("%c🇪🇬 EGYOS v5.1 — 20 قسم مجلة أسعار!", "color:#c99a3f;font-size:16px;font-weight:bold;");
 });
