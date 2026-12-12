@@ -56,7 +56,7 @@
       </div>
     </div>
 
-    <!-- شريط التنقل -->
+    <!-- شريط التنقل (20 قسم) -->
     <nav class="sites-nav">
       <div class="container nav-scroll">
         <button class="nav-btn active" data-site="home" onclick="switchSite('home')">الرئيسية</button>
@@ -70,6 +70,19 @@
         <button class="nav-btn" data-site="building" onclick="switchSite('building')">مواد البناء</button>
         <button class="nav-btn" data-site="fuel" onclick="switchSite('fuel')">الوقود</button>
         <button class="nav-btn" data-site="cars" onclick="switchSite('cars')">قطع غيار السيارات</button>
+        
+        <!-- الأقسام الجديدة -->
+        <button class="nav-btn" data-site="feeds" onclick="switchSite('feeds')">الأعلاف</button>
+        <button class="nav-btn" data-site="fertilizer" onclick="switchSite('fertilizer')">الأسمدة والمبيدات</button>
+        <button class="nav-btn" data-site="medicine" onclick="switchSite('medicine')">الأدوية</button>
+        <button class="nav-btn" data-site="school" onclick="switchSite('school')">مستلزمات المدارس</button>
+        <button class="nav-btn" data-site="appliances" onclick="switchSite('appliances')">أجهزة كهربائية</button>
+        <button class="nav-btn" data-site="electronics" onclick="switchSite('electronics')">إلكترونيات</button>
+        <button class="nav-btn" data-site="furniture" onclick="switchSite('furniture')">أثاث</button>
+        <button class="nav-btn" data-site="clothes" onclick="switchSite('clothes')">ملابس</button>
+        <button class="nav-btn" data-site="cosmetics" onclick="switchSite('cosmetics')">مستحضرات تجميل</button>
+        <button class="nav-btn" data-site="digital" onclick="switchSite('digital')">خدمات رقمية</button>
+
         <button class="nav-btn" data-site="contact" onclick="switchSite('contact')">تواصل معنا</button>
         <button class="nav-btn" data-site="team" onclick="switchSite('team')">الفريق</button>
       </div>
@@ -87,7 +100,7 @@
             <span class="update-pill" id="lastUpdateBadge">آخر تحديث: جاري التحميل...</span>
           </div>
           <h2>أكبر مجلة أسعار في مصر بين يديك</h2>
-          <p>تنقّل بين أكثر من 20 قسم للأسعار، من الذهب والعملات للدواجن والخضروات ومواد البناء.</p>
+          <p>تنقّل بين أكثر من 20 قسم للأسعار، من الذهب والعملات للدواجن والخضروات ومواد البناء وغيرها.</p>
         </div>
         <div class="hero-stats">
           <div class="stat-box"><strong id="totalSitesStat">+20</strong><span>قسم أسعار</span></div>
@@ -106,7 +119,7 @@
       <div class="sites-grid" id="sitesGrid"></div>
     </section>
 
-    <!-- ===== الذهب والفضة ===== -->
+    <!-- ===== 1. الذهب والفضة ===== -->
     <section id="site-gold" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Gold | أسعار الذهب والفضة</h2><p id="goldUpdateNote"></p></div>
@@ -115,7 +128,7 @@
       <div class="table-card"><table><thead><tr><th>العيار / الوزن</th><th>شراء</th><th>بيع</th><th>الحالة</th></tr></thead><tbody id="goldTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== العملات ===== -->
+    <!-- ===== 2. العملات ===== -->
     <section id="site-currency" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS FX | أسعار العملات</h2><p id="currencyUpdateNote"></p></div>
@@ -124,7 +137,7 @@
       <div class="table-card"><table><thead><tr><th>العملة</th><th>الرمز</th><th>شراء</th><th>بيع</th></tr></thead><tbody id="currencyTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== الدواجن والبيض ===== -->
+    <!-- ===== 3. الدواجن ===== -->
     <section id="site-poultry" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Poultry | الدواجن والبيض</h2><p id="poultryUpdateNote"></p></div>
@@ -133,7 +146,7 @@
       <div class="table-card"><table><thead><tr><th>الصنف</th><th>المزرعة/الجملة</th><th>المستهلك</th><th>الوحدة</th></tr></thead><tbody id="poultryTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== اللحوم الحمراء ===== -->
+    <!-- ===== 4. اللحوم ===== -->
     <section id="site-meat" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Meat | اللحوم الحمراء</h2><p id="meatUpdateNote"></p></div>
@@ -142,7 +155,7 @@
       <div class="table-card"><table><thead><tr><th>النوع</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="meatTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== الأسماك ===== -->
+    <!-- ===== 5. الأسماك ===== -->
     <section id="site-fish" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Fish | الأسماك والبحريات</h2><p id="fishUpdateNote"></p></div>
@@ -151,7 +164,7 @@
       <div class="table-card"><table><thead><tr><th>النوع</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="fishTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== الخضروات والفاكهة ===== -->
+    <!-- ===== 6. الخضروات ===== -->
     <section id="site-veggies" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Fresh | الخضروات والفاكهة</h2><p id="veggiesUpdateNote"></p></div>
@@ -160,7 +173,7 @@
       <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th><th>الحالة</th></tr></thead><tbody id="veggiesTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== السلع الغذائية ===== -->
+    <!-- ===== 7. السلع الغذائية ===== -->
     <section id="site-goods" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Food | السلع الغذائية</h2><p id="goodsUpdateNote"></p></div>
@@ -169,7 +182,7 @@
       <div class="table-card"><table><thead><tr><th>السلعة</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="goodsTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== مواد البناء ===== -->
+    <!-- ===== 8. مواد البناء ===== -->
     <section id="site-building" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Build | مواد البناء</h2><p id="buildingUpdateNote"></p></div>
@@ -178,7 +191,7 @@
       <div class="table-card"><table><thead><tr><th>الخامة</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="buildingTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== الوقود ===== -->
+    <!-- ===== 9. الوقود ===== -->
     <section id="site-fuel" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Energy | الوقود والطاقة</h2><p id="fuelUpdateNote"></p></div>
@@ -187,13 +200,103 @@
       <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="fuelTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== قطع غيار السيارات ===== -->
+    <!-- ===== 10. قطع غيار السيارات ===== -->
     <section id="site-cars" class="site-view">
       <div class="view-header">
         <div><h2>EGYOS Auto | قطع غيار السيارات</h2><p id="carsUpdateNote"></p></div>
         <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
       </div>
       <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="carsTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== 11. الأعلاف ===== -->
+    <section id="site-feeds" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Feed | الأعلاف</h2><p id="feedsUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="feedsTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== 12. الأسمدة والمبيدات ===== -->
+    <section id="site-fertilizer" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Agri | الأسمدة والمبيدات</h2><p id="fertilizerUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="fertilizerTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== 13. الأدوية ===== -->
+    <section id="site-medicine" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Med | الأدوية والمستلزمات</h2><p id="medicineUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="medicineTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== 14. مستلزمات المدارس ===== -->
+    <section id="site-school" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS School | مستلزمات المدارس</h2><p id="schoolUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="schoolTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== 15. الأجهزة الكهربائية ===== -->
+    <section id="site-appliances" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Home | الأجهزة الكهربائية</h2><p id="appliancesUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>الجهاز</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="appliancesTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== 16. الإلكترونيات ===== -->
+    <section id="site-electronics" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Tech | الإلكترونيات</h2><p id="electronicsUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="electronicsTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== 17. الأثاث ===== -->
+    <section id="site-furniture" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Furniture | الأثاث</h2><p id="furnitureUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="furnitureTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== 18. الملابس ===== -->
+    <section id="site-clothes" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Fashion | الملابس</h2><p id="clothesUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="clothesTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== 19. مستحضرات التجميل ===== -->
+    <section id="site-cosmetics" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Beauty | مستحضرات التجميل</h2><p id="cosmeticsUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="cosmeticsTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== 20. الخدمات الرقمية ===== -->
+    <section id="site-digital" class="site-view">
+      <div class="view-header">
+        <div><h2>EGYOS Digital | الخدمات الرقمية</h2><p id="digitalUpdateNote"></p></div>
+        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
+      </div>
+      <div class="table-card"><table><thead><tr><th>الخدمة</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="digitalTableBody"></tbody></table></div>
     </section>
 
     <!-- ===== تواصل معنا ===== -->
@@ -331,7 +434,7 @@
       <p class="footer-note">© 2026 EGYOS — كل الحقوق محفوظة. الأسعار استرشادية، والروابط الحكومية رسمية.</p>
     </div>
   </footer>
-  <script src="more-sections.js"></script>
+
   <script src="app.js"></script>
 </body>
 </html>
