@@ -56,30 +56,27 @@
       </div>
     </div>
 
-    <!-- شريط التنقل (20 قسم) -->
+    <!-- شريط التنقل -->
     <nav class="sites-nav">
       <div class="container nav-scroll">
         <button class="nav-btn active" data-site="home" onclick="switchSite('home')">الرئيسية</button>
         <button class="nav-btn" data-site="gold" onclick="switchSite('gold')">الذهب والفضة</button>
         <button class="nav-btn" data-site="currency" onclick="switchSite('currency')">العملات</button>
         <button class="nav-btn" data-site="poultry" onclick="switchSite('poultry')">الدواجن والبيض</button>
-        <button class="nav-btn" data-site="meat" onclick="switchSite('meat')">اللحوم الحمراء</button>
+        <button class="nav-btn" data-site="meat" onclick="switchSite('meat')">اللحوم</button>
         <button class="nav-btn" data-site="fish" onclick="switchSite('fish')">الأسماك</button>
-        <button class="nav-btn" data-site="veggies" onclick="switchSite('veggies')">الخضروات والفاكهة</button>
-        <button class="nav-btn" data-site="goods" onclick="switchSite('goods')">السلع الغذائية</button>
+        <button class="nav-btn" data-site="veggies" onclick="switchSite('veggies')">الخضروات</button>
+        <button class="nav-btn" data-site="fruits" onclick="switchSite('fruits')">الفواكه</button>
+        <button class="nav-btn" data-site="groceries" onclick="switchSite('groceries')">السلع الغذائية</button>
         <button class="nav-btn" data-site="building" onclick="switchSite('building')">مواد البناء</button>
-        <button class="nav-btn" data-site="fuel" onclick="switchSite('fuel')">الوقود</button>
-        <button class="nav-btn" data-site="cars" onclick="switchSite('cars')">قطع غيار السيارات</button>
         <button class="nav-btn" data-site="feeds" onclick="switchSite('feeds')">الأعلاف</button>
-        <button class="nav-btn" data-site="fertilizer" onclick="switchSite('fertilizer')">الأسمدة والمبيدات</button>
         <button class="nav-btn" data-site="medicine" onclick="switchSite('medicine')">الأدوية</button>
         <button class="nav-btn" data-site="school" onclick="switchSite('school')">مستلزمات المدارس</button>
-        <button class="nav-btn" data-site="appliances" onclick="switchSite('appliances')">أجهزة كهربائية</button>
         <button class="nav-btn" data-site="electronics" onclick="switchSite('electronics')">إلكترونيات</button>
         <button class="nav-btn" data-site="furniture" onclick="switchSite('furniture')">أثاث</button>
         <button class="nav-btn" data-site="clothes" onclick="switchSite('clothes')">ملابس</button>
-        <button class="nav-btn" data-site="cosmetics" onclick="switchSite('cosmetics')">مستحضرات تجميل</button>
-        <button class="nav-btn" data-site="digital" onclick="switchSite('digital')">خدمات رقمية</button>
+        <button class="nav-btn" data-site="fuel" onclick="switchSite('fuel')">الوقود</button>
+        <button class="nav-btn" data-site="dairy" onclick="switchSite('dairy')">الألبان</button>
         <button class="nav-btn" data-site="contact" onclick="switchSite('contact')">تواصل معنا</button>
         <button class="nav-btn" data-site="team" onclick="switchSite('team')">الفريق</button>
       </div>
@@ -97,10 +94,10 @@
             <span class="update-pill" id="lastUpdateBadge">آخر تحديث: جاري التحميل...</span>
           </div>
           <h2>أكبر مجلة أسعار في مصر بين يديك</h2>
-          <p>تنقّل بين أكثر من 20 قسم للأسعار، من الذهب والعملات للدواجن والخضروات ومواد البناء وغيرها.</p>
+          <p>تنقّل بين أكثر من 15 قسم للأسعار، من الذهب والعملات للدواجن والخضروات ومواد البناء وغيرها.</p>
         </div>
         <div class="hero-stats">
-          <div class="stat-box"><strong id="totalSitesStat">+20</strong><span>قسم أسعار</span></div>
+          <div class="stat-box"><strong id="totalSitesStat">+15</strong><span>قسم أسعار</span></div>
           <div class="stat-box"><strong>يومي</strong><span>تحديث الأسعار</span></div>
           <div class="stat-box"><strong id="visitorCount">0</strong><span>زائر</span></div>
         </div>
@@ -115,230 +112,180 @@
       <div class="sites-grid" id="sitesGrid"></div>
     </section>
 
-    <!-- ===== 1. الذهب والفضة ===== -->
+    <!-- ===== الذهب ===== -->
     <section id="site-gold" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Gold | أسعار الذهب والفضة</h2><p id="goldUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>EGYOS Gold | الذهب والفضة</h2><p id="goldUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="table-card"><table><thead><tr><th>العيار / الوزن</th><th>شراء</th><th>بيع</th><th>الحالة</th></tr></thead><tbody id="goldTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 2. العملات ===== -->
+    <!-- ===== العملات ===== -->
     <section id="site-currency" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS FX | أسعار العملات</h2><p id="currencyUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>EGYOS FX | أسعار العملات</h2><p id="currencyUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="table-card"><table><thead><tr><th>العملة</th><th>الرمز</th><th>شراء</th><th>بيع</th></tr></thead><tbody id="currencyTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 3. الدواجن ===== -->
+    <!-- ===== الدواجن ===== -->
     <section id="site-poultry" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Poultry | الدواجن والبيض</h2><p id="poultryUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="table-card"><table><thead><tr><th>الصنف</th><th>المزرعة/الجملة</th><th>المستهلك</th><th>الوحدة</th></tr></thead><tbody id="poultryTableBody"></tbody></table></div>
+      <div class="view-header"><div><h2>EGYOS Poultry | الدواجن والبيض</h2><p id="poultryUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
+      <div class="table-card"><table><thead><tr><th>الصنف</th><th>المزرعة</th><th>المستهلك</th><th>الوحدة</th></tr></thead><tbody id="poultryTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 4. اللحوم ===== -->
+    <!-- ===== اللحوم ===== -->
     <section id="site-meat" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Meat | اللحوم الحمراء</h2><p id="meatUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>EGYOS Meat | اللحوم</h2><p id="meatUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="table-card"><table><thead><tr><th>النوع</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="meatTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 5. الأسماك ===== -->
+    <!-- ===== الأسماك ===== -->
     <section id="site-fish" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Fish | الأسماك والبحريات</h2><p id="fishUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>EGYOS Fish | الأسماك</h2><p id="fishUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="table-card"><table><thead><tr><th>النوع</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="fishTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 6. الخضروات ===== -->
+    <!-- ===== الخضروات ===== -->
     <section id="site-veggies" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Fresh | الخضروات والفاكهة</h2><p id="veggiesUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th><th>الحالة</th></tr></thead><tbody id="veggiesTableBody"></tbody></table></div>
+      <div class="view-header"><div><h2>EGYOS Fresh | الخضروات</h2><p id="veggiesUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
+      <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="veggiesTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 7. السلع الغذائية ===== -->
-    <section id="site-goods" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Food | السلع الغذائية</h2><p id="goodsUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="table-card"><table><thead><tr><th>السلعة</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="goodsTableBody"></tbody></table></div>
+    <!-- ===== الفواكه ===== -->
+    <section id="site-fruits" class="site-view">
+      <div class="view-header"><div><h2>EGYOS Fruits | الفواكه</h2><p id="fruitsUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
+      <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="fruitsTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 8. مواد البناء ===== -->
+    <!-- ===== السلع الغذائية ===== -->
+    <section id="site-groceries" class="site-view">
+      <div class="view-header"><div><h2>EGYOS Food | السلع الغذائية</h2><p id="groceriesUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
+      <div class="table-card"><table><thead><tr><th>السلعة</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="groceriesTableBody"></tbody></table></div>
+    </section>
+
+    <!-- ===== مواد البناء ===== -->
     <section id="site-building" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Build | مواد البناء</h2><p id="buildingUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>EGYOS Build | مواد البناء</h2><p id="buildingUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="table-card"><table><thead><tr><th>الخامة</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="buildingTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 9. الوقود ===== -->
-    <section id="site-fuel" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Energy | الوقود والطاقة</h2><p id="fuelUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="fuelTableBody"></tbody></table></div>
-    </section>
-
-    <!-- ===== 10. قطع غيار السيارات ===== -->
-    <section id="site-cars" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Auto | قطع غيار السيارات</h2><p id="carsUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="carsTableBody"></tbody></table></div>
-    </section>
-
-    <!-- ===== 11. الأعلاف ===== -->
+    <!-- ===== الأعلاف ===== -->
     <section id="site-feeds" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Feed | الأعلاف</h2><p id="feedsUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>EGYOS Feed | الأعلاف</h2><p id="feedsUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="feedsTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 12. الأسمدة والمبيدات ===== -->
-    <section id="site-fertilizer" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Agri | الأسمدة والمبيدات</h2><p id="fertilizerUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="fertilizerTableBody"></tbody></table></div>
-    </section>
-
-    <!-- ===== 13. الأدوية ===== -->
+    <!-- ===== الأدوية ===== -->
     <section id="site-medicine" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Med | الأدوية والمستلزمات</h2><p id="medicineUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>EGYOS Med | الأدوية</h2><p id="medicineUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="medicineTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 14. مستلزمات المدارس ===== -->
+    <!-- ===== المدارس ===== -->
     <section id="site-school" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS School | مستلزمات المدارس</h2><p id="schoolUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>EGYOS School | مستلزمات المدارس</h2><p id="schoolUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="table-card"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="schoolTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 15. الأجهزة الكهربائية ===== -->
-    <section id="site-appliances" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Home | الأجهزة الكهربائية</h2><p id="appliancesUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="table-card"><table><thead><tr><th>الجهاز</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="appliancesTableBody"></tbody></table></div>
-    </section>
-
-    <!-- ===== 16. الإلكترونيات ===== -->
+    <!-- ===== الإلكترونيات ===== -->
     <section id="site-electronics" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Tech | الإلكترونيات</h2><p id="electronicsUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>EGYOS Tech | الإلكترونيات</h2><p id="electronicsUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="electronicsTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 17. الأثاث ===== -->
+    <!-- ===== الأثاث ===== -->
     <section id="site-furniture" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Furniture | الأثاث</h2><p id="furnitureUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>EGYOS Furniture | الأثاث</h2><p id="furnitureUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="furnitureTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 18. الملابس ===== -->
+    <!-- ===== الملابس ===== -->
     <section id="site-clothes" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Fashion | الملابس</h2><p id="clothesUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>EGYOS Fashion | الملابس</h2><p id="clothesUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="clothesTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 19. مستحضرات التجميل ===== -->
-    <section id="site-cosmetics" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Beauty | مستحضرات التجميل</h2><p id="cosmeticsUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="cosmeticsTableBody"></tbody></table></div>
+    <!-- ===== الوقود ===== -->
+    <section id="site-fuel" class="site-view">
+      <div class="view-header"><div><h2>EGYOS Energy | الوقود</h2><p id="fuelUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
+      <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="fuelTableBody"></tbody></table></div>
     </section>
 
-    <!-- ===== 20. الخدمات الرقمية ===== -->
-    <section id="site-digital" class="site-view">
-      <div class="view-header">
-        <div><h2>EGYOS Digital | الخدمات الرقمية</h2><p id="digitalUpdateNote"></p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
-      <div class="table-card"><table><thead><tr><th>الخدمة</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="digitalTableBody"></tbody></table></div>
+    <!-- ===== الألبان ===== -->
+    <section id="site-dairy" class="site-view">
+      <div class="view-header"><div><h2>EGYOS Dairy | الألبان</h2><p id="dairyUpdateNote"></p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
+      <div class="table-card"><table><thead><tr><th>المنتج</th><th>السعر</th><th>الوحدة</th></tr></thead><tbody id="dairyTableBody"></tbody></table></div>
     </section>
 
     <!-- ===== تواصل معنا ===== -->
     <section id="site-contact" class="site-view">
-      <div class="view-header">
-        <div><h2>📬 تواصل معنا</h2><p>عندك استفسار أو اقتراح؟ ابعتلنا وهنرد عليك في أقرب وقت.</p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>📬 تواصل معنا</h2><p>عندك استفسار أو اقتراح؟ ابعتلنا.</p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="contact-grid">
         <div class="contact-card">
           <h4>📧 راسلنا</h4>
           <p>للاقتراحات والشكاوى: <strong>hazoowa2@gmail.com</strong></p>
-          <p>هيتم الرد عليك خلال 24-48 ساعة.</p>
         </div>
         <div class="contact-card">
           <h4>📝 نموذج التواصل (3 ردود)</h4>
-          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:10px;">من فضلك اكتب رسالتك، وسيتم الرد عليك. يمكنك إرسال 3 رسائل فقط.</p>
           <input type="text" id="contactName" placeholder="اسمك" class="contact-input" />
           <input type="email" id="contactEmail" placeholder="بريدك الإلكتروني" class="contact-input" />
           <textarea id="contactMessage" placeholder="رسالتك..." class="contact-input" rows="3"></textarea>
-          <button class="site-action" onclick="sendMessage()">إرسال الرسالة</button>
+          <button class="site-action" onclick="sendMessage()">إرسال</button>
           <p id="contactStatus" class="tool-result">متبقي لك 3 رسائل</p>
         </div>
       </div>
     </section>
 
-    <!-- ===== لوحة تحكم المسؤول (مخفية) ===== -->
+    <!-- ===== لوحة تحكم المسؤول ===== -->
     <section id="site-admin" class="site-view">
       <div class="view-header">
-        <div><h2>🔐 لوحة تحكم المسؤول</h2><p>سجل الدخول عشان تشوف مين زار الموقع</p></div>
+        <div><h2>🔐 لوحة تحكم المسؤول</h2><p>إدارة الموقع والأسعار</p></div>
         <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
       </div>
-      <div class="admin-card">
+      
+      <!-- فورم الدخول -->
+      <div id="adminLoginForm" class="admin-card" style="display:block;">
         <input type="password" id="adminPass" placeholder="كلمة مرور المسؤول" class="contact-input" />
         <button class="site-action" onclick="adminLogin()">دخول</button>
         <p id="adminStatus" class="tool-result" style="margin-top:12px;">أدخل كلمة المرور</p>
       </div>
       
+      <!-- لوحة التحكم بعد الدخول -->
       <div id="adminData" style="display:none;">
-        <!-- أدوات المسؤول -->
-        <div style="margin: 20px 0; text-align: center;">
-          <button class="site-action" onclick="openPriceUpdater()" style="max-width: 300px; margin: 0 auto;">🔄 تحديث الأسعار</button>
-        </div>
         
+        <!-- أداة تعديل الأسعار -->
+        <div style="background: var(--surface-2); border: 2px dashed var(--accent); border-radius: 16px; padding: 20px; margin-bottom: 30px;">
+          <h3 style="margin-bottom: 15px; color: var(--accent);">🛠️ أداة تعديل وإدارة الأسعار</h3>
+          <p style="margin-bottom: 15px; font-size: 0.9rem;">اختر القسم اللي عايز تعدل فيه، وبعدين اضغط "عرض وتعديل".</p>
+          
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+            <select id="adminPriceSection" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); flex: 1;">
+              <option value="gold">الذهب والفضة</option>
+              <option value="currency">العملات</option>
+              <option value="poultry">الدواجن</option>
+              <option value="meat">اللحوم</option>
+              <option value="fish">الأسماك</option>
+              <option value="veggies">الخضروات</option>
+              <option value="fruits">الفواكه</option>
+              <option value="groceries">السلع الغذائية</option>
+              <option value="building">مواد البناء</option>
+              <option value="feeds">الأعلاف</option>
+              <option value="medicine">الأدوية</option>
+              <option value="school">المدارس</option>
+              <option value="electronics">الإلكترونيات</option>
+              <option value="furniture">الأثاث</option>
+              <option value="clothes">الملابس</option>
+              <option value="fuel">الوقود</option>
+              <option value="dairy">الألبان</option>
+            </select>
+            <button class="site-action" onclick="adminManagePrices()" style="width: auto; padding: 10px 20px;">عرض وتعديل</button>
+            <button class="site-action" onclick="addNewItem()" style="width: auto; padding: 10px 20px; background: #059669;">➕ إضافة عنصر جديد</button>
+          </div>
+
+          <!-- مكان عرض الجدول للتعديل -->
+          <div id="adminPriceEditor" style="overflow-x: auto;"></div>
+        </div>
+
+        <!-- المستخدمون وطلبات الفريق -->
         <h3 style="margin:20px 0 12px;">👥 المستخدمون المسجلون:</h3>
-        <div class="table-card"><table><thead><tr><th>#</th><th>الاسم</th><th>الإيميل</th><th>تاريخ التسجيل</th></tr></thead><tbody id="adminUsersTable"></tbody></table></div>
+        <div class="table-card" style="margin-bottom: 30px;"><table><thead><tr><th>#</th><th>الاسم</th><th>الإيميل</th><th>تاريخ التسجيل</th></tr></thead><tbody id="adminUsersTable"></tbody></table></div>
         
         <h3 style="margin:20px 0 12px;">📝 طلبات الانضمام للفريق:</h3>
         <div class="table-card"><table><thead><tr><th>#</th><th>الاسم</th><th>الإيميل</th><th>التخصص</th></tr></thead><tbody id="adminTeamTable"></tbody></table></div>
@@ -347,10 +294,7 @@
 
     <!-- ===== الفريق ===== -->
     <section id="site-team" class="site-view">
-      <div class="view-header">
-        <div><h2>فريق EGYOS</h2><p>الناس اللي بتشتغل على المشروع</p></div>
-        <button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button>
-      </div>
+      <div class="view-header"><div><h2>فريق EGYOS</h2><p>الناس اللي بتشتغل على المشروع</p></div><button class="btn-outline" onclick="switchSite('home')">← الرئيسية</button></div>
       <div class="team-grid">
         <div class="team-card">
           <div class="team-avatar">ح</div>
@@ -363,15 +307,12 @@
       <!-- فورم الانضمام للفريق -->
       <div style="margin-top: 30px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow);">
         <h3 style="margin-bottom: 16px; color: var(--primary);">📝 انضم للفريق</h3>
-        <p style="margin-bottom: 16px; color: var(--muted); font-size: 0.95rem;">لو عندك مهارة في التطوير أو المحتوى أو التصميم، املا البيانات دي وهنكلمك.</p>
-        
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-          <input type="text" id="teamName" placeholder="اسمك" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background: var(--bg); color: var(--text);" />
-          <input type="email" id="teamEmail" placeholder="بريدك الإلكتروني" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background: var(--bg); color: var(--text);" />
-          <input type="text" id="teamRole" placeholder="تخصصك (مطور / مصمم / كاتب...)" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background: var(--bg); color: var(--text);" />
-          <input type="text" id="teamMessage" placeholder="ملاحظات إضافية (اختياري)" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background: var(--bg); color: var(--text);" />
+          <input type="text" id="teamName" placeholder="اسمك" class="contact-input" />
+          <input type="email" id="teamEmail" placeholder="بريدك الإلكتروني" class="contact-input" />
+          <input type="text" id="teamRole" placeholder="تخصصك (مطور / مصمم / كاتب...)" class="contact-input" />
+          <input type="text" id="teamMessage" placeholder="ملاحظات إضافية (اختياري)" class="contact-input" />
         </div>
-        
         <button class="site-action" onclick="submitTeamRequest()" style="width: 100%;">إرسال طلب الانضمام</button>
         <p id="teamStatus" class="tool-result" style="margin-top: 12px;">هيتم الرد عليك قريباً</p>
       </div>
@@ -382,50 +323,19 @@
   <!-- ===== نافذة تسجيل الدخول ===== -->
   <div id="authModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'authModal')">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3>تسجيل الدخول إلى EGYOS</h3>
-        <button class="btn-outline" onclick="closeAuthModal()">✕</button>
-      </div>
-      <p class="modal-desc">الحسابات محفوظة محلياً على جهازك فقط (نسخة تجريبية).</p>
+      <div class="modal-header"><h3>تسجيل الدخول</h3><button class="btn-outline" onclick="closeAuthModal()">✕</button></div>
       <div class="form-grid">
-        <label>الاسم <input type="text" id="authName" placeholder="اسمك" /></label>
-        <label>البريد <input type="email" id="authEmail" placeholder="example@mail.com" /></label>
-        <label>كلمة المرور <input type="password" id="authPassword" placeholder="••••••••" /></label>
+        <label>الاسم <input type="text" id="authName" /></label>
+        <label>البريد <input type="email" id="authEmail" /></label>
+        <label>كلمة المرور <input type="password" id="authPassword" /></label>
       </div>
-      <div class="modal-actions">
-        <button class="site-action" onclick="doLogin()">دخول</button>
-        <button class="btn-outline" onclick="doRegister()">حساب جديد</button>
-      </div>
-      <p id="authMessage" class="tool-result" style="margin-top:12px;"></p>
-    </div>
-  </div>
-
-  <!-- ===== نافذة تحديث الأسعار ===== -->
-  <div id="priceModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'priceModal')">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>تحديث الأسعار اليومية</h3>
-        <button class="btn-outline" onclick="closePriceUpdater()">✕</button>
-      </div>
-      <p class="modal-desc">عدّل الأسعار واحفظها — هتتحدّث فوراً في كل الجداول.</p>
-      <div class="form-grid">
-        <label>الذهب عيار 21 (بيع) <input type="text" id="inpGold21Sell" /></label>
-        <label>الذهب عيار 21 (شراء) <input type="text" id="inpGold21Buy" /></label>
-        <label>الدولار (بيع) <input type="text" id="inpUsdSell" /></label>
-        <label>الفراخ البيضاء (مزرعة) <input type="text" id="inpPoultryWhite" /></label>
-        <label>الحديد الاستثماري (طن) <input type="text" id="inpSteel" /></label>
-        <label>تاريخ التحديث <input type="text" id="inpUpdateDate" /></label>
-      </div>
-      <div class="modal-actions">
-        <button class="site-action" onclick="saveDailyPrices()">حفظ وتحديث</button>
-        <button class="btn-outline" onclick="resetDefaultPrices()">استعادة الافتراضي</button>
-      </div>
+      <div class="modal-actions"><button class="site-action" onclick="doLogin()">دخول</button><button class="btn-outline" onclick="doRegister()">حساب جديد</button></div>
+      <p id="authMessage" class="tool-result"></p>
     </div>
   </div>
 
   <!-- ===== أزرار عائمة ===== -->
-  <button id="backToTop" class="float-btn" onclick="scrollToTop()" title="رجوع لفوق">↑</button>
-  <button id="quickUpdate" class="float-btn float-btn-accent" onclick="openPriceUpdater()" title="تحديث أسعار اليوم">🔄</button>
+  <button id="backToTop" class="float-btn" onclick="scrollToTop()">↑</button>
 
   <!-- ===== إشعار ===== -->
   <div id="welcomeToast" class="toast">
@@ -444,12 +354,11 @@
       <div class="footer-links">
         <a href="#" onclick="switchSite('team'); return false;">الفريق</a>
         <a href="#" onclick="switchSite('contact'); return false;">تواصل معنا</a>
-        <a href="#" onclick="openPriceUpdater(); return false;">تحديث الأسعار</a>
       </div>
-      <p class="footer-note">© 2026 EGYOS — كل الحقوق محفوظة. الأسعار استرشادية، والروابط الحكومية رسمية.</p>
     </div>
   </footer>
-  <!-- ملفات البيانات -->
+
+  <!-- ===== ملفات البيانات (لازم يكونوا قبل app.js) ===== -->
   <script src="coins.js"></script>
   <script src="gold.js"></script>
   <script src="meat.js"></script>
@@ -468,8 +377,7 @@
   <script src="fuel.js"></script>
   <script src="dairy.js"></script>
   
-  <!-- الملف الرئيسي -->
-  <script src="app.js"></script>
+  <!-- ملف الوظائف الرئيسي -->
   <script src="app.js"></script>
 </body>
 </html>
