@@ -359,3 +359,70 @@ td { font-weight: 600; font-size: 0.95rem; }
   .topbar-actions input { min-width: 120px; }
   th, td { padding: 10px 12px; font-size: 0.85rem; }
 }
+/* ===== شريط الأخبار المتحرك ===== */
+.news-marquee-container {
+  background: var(--primary);
+  border-radius: 12px;
+  padding: 12px 0;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-left: 4px solid var(--accent);
+}
+.news-marquee {
+  white-space: nowrap;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1rem;
+  padding-right: 100%;
+  animation: marquee 20s linear infinite;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ===== عداد الزوار ===== */
+.visitor-counter-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+.visitor-counter-box strong {
+  color: var(--accent);
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+/* ===== شاشة وضع الصيانة ===== */
+.maintenance-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--primary);
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.maintenance-box {
+  text-align: center;
+  color: #fff;
+}
+.maintenance-box h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+.maintenance-box p {
+  font-size: 1.2rem;
+  color: #cbd5e1;
+  max-width: 500px;
+  margin: 0 auto 10px;
+}
