@@ -258,6 +258,77 @@
           <button class="site-action" id="maintenanceToggleBtn" onclick="toggleMaintenance()" style="width: auto; padding: 10px 20px; background: #dc2626;">تفعيل وضع الصيانة</button>
           <p id="maintenanceStatus" class="tool-result">الموقع شغال حالياً</p>
         </div>
+        <!-- ====== أدوات المسؤول المتقدمة (EGYOS Pro) ====== -->
+        <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+          <h3 style="margin-bottom: 12px; color: var(--accent);">1️⃣ مولّد كود الملفات المحدثة (GitHub Exporter)</h3>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+            <select id="exportSectionSelect" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text);">
+              <option value="gold">الذهب (gold.js)</option>
+              <option value="currency">العملات (coins.js)</option>
+              <option value="poultry">الدواجن (poultry.js)</option>
+              <option value="meat">اللحوم (meat.js)</option>
+              <option value="fish">الأسماك (fish.js)</option>
+              <option value="veggies">الخضروات (veggies.js)</option>
+              <option value="fruits">الفواكه (fruits.js)</option>
+              <option value="groceries">السلع الغذائية (groceries.js)</option>
+              <option value="building">مواد البناء (building.js)</option>
+              <option value="feeds">الأعلاف (feeds.js)</option>
+              <option value="medicine">الأدوية (medicine.js)</option>
+              <option value="school">المدارس (school.js)</option>
+              <option value="electronics">الإلكترونيات (electronics.js)</option>
+              <option value="furniture">الأثاث (furniture.js)</option>
+              <option value="clothes">الملابس (clothes.js)</option>
+              <option value="fuel">الوقود (fuel.js)</option>
+              <option value="dairy">الألبان (dairy.js)</option>
+            </select>
+            <button class="site-action" onclick="generateSectionJS()" style="width: auto; padding: 10px 20px;">توليد الكود</button>
+            <button class="site-action" onclick="copyGeneratedJS()" style="width: auto; padding: 10px 20px; background: #059669;">نسخ الكود</button>
+          </div>
+          <textarea id="generatedCodeOutput" rows="4" readonly placeholder="الكود الجاهز للنسخ هيظهر هنا..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); direction: ltr;"></textarea>
+        </div>
+
+        <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+          <h3 style="margin-bottom: 12px; color: var(--accent);">2️⃣ مولّد بوست فيسبوك وتليجرام</h3>
+          <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+            <button class="site-action" onclick="generateSocialPost()" style="width: auto; padding: 10px 20px;">توليد بوست اليوم</button>
+            <button class="site-action" onclick="copySocialPost()" style="width: auto; padding: 10px 20px; background: #059669;">نسخ البوست</button>
+          </div>
+          <textarea id="socialPostOutput" rows="5" placeholder="بوست الأسعار المنسق هيظهر هنا..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text);"></textarea>
+        </div>
+
+        <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+          <h3 style="margin-bottom: 12px; color: var(--accent);">3️⃣ ثيمات وألوان الموقع</h3>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="site-action" onclick="applySiteTheme('#059669')" style="width: auto; padding: 10px 16px; background: #059669;">الأخضر الافتراضي</button>
+            <button class="site-action" onclick="applySiteTheme('#d97706')" style="width: auto; padding: 10px 16px; background: #d97706;">ثيم رمضان</button>
+            <button class="site-action" onclick="applySiteTheme('#dc2626')" style="width: auto; padding: 10px 16px; background: #dc2626;">ثيم اليوم الوطني</button>
+            <button class="site-action" onclick="applySiteTheme('#2563eb')" style="width: auto; padding: 10px 16px; background: #2563eb;">الأزرق الملكي</button>
+          </div>
+        </div>
+
+        <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+          <h3 style="margin-bottom: 12px; color: var(--accent);">4️⃣ استيراد الأسعار من ملف CSV / Excel</h3>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <select id="csvTargetSection" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text);">
+              <option value="poultry">الدواجن</option>
+              <option value="meat">اللحوم</option>
+              <option value="veggies">الخضروات</option>
+              <option value="fruits">الفواكه</option>
+              <option value="groceries">السلع الغذائية</option>
+              <option value="building">مواد البناء</option>
+            </select>
+            <input type="file" id="csvFileInput" accept=".csv,.txt" onchange="importCSVPrices(event)" />
+          </div>
+        </div>
+
+        <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+          <h3 style="margin-bottom: 12px; color: var(--accent);">5️⃣ سجل نشاط المسؤول ومعاينة الموقع</h3>
+          <ul id="adminActivityLog" style="max-height: 120px; overflow-y: auto; font-size: 0.9rem; margin-bottom: 10px; padding-right: 20px;"></ul>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="site-action" onclick="window.open(window.location.href, '_blank')" style="width: auto; padding: 8px 16px;">معاينة كزائر 👁️</button>
+            <button class="site-action" onclick="clearActivityLog()" style="width: auto; padding: 8px 16px; background: #dc2626;">مسح السجل</button>
+          </div>
+        </div>
 
         <!-- أداة تعديل الأسعار -->
         <div style="background: var(--surface-2); border: 2px dashed var(--accent); border-radius: 16px; padding: 20px; margin-bottom: 30px;">
