@@ -1,6 +1,6 @@
-/* ====== EGYOS v9.0 — app.js (النسخة النهائية) ====== */
+/* ====== EGYOS v10.0 — app.js (النسخة النهائية الكاملة) ====== */
 
-const STORAGE_KEY = "egyos_mega_data_v9";
+const STORAGE_KEY = "egyos_mega_data_v10";
 const THEME_KEY = "egyos_theme_v3";
 const USER_KEY = "egyos_user_v3";
 const USERS_LIST_KEY = "egyos_users_list_v3";
@@ -130,11 +130,9 @@ function updateVisitors() {
   }
   
   const elHome = document.getElementById("visitorCountHome");
-  const elHero = document.getElementById("visitorCount");
   const elAdmin = document.getElementById("adminVisitorInput");
   
   if (elHome) elHome.textContent = v.toLocaleString("ar-EG");
-  if (elHero) elHero.textContent = v.toLocaleString("ar-EG");
   if (elAdmin) elAdmin.value = v;
   
   const status = document.getElementById("visitorStatus");
@@ -170,32 +168,20 @@ function showToast(text) {
 function closeToast() { document.getElementById("welcomeToast")?.classList.remove("show"); }
 
 /* ===== رسم الجداول ===== */
-function renderTable(sectionKey, tableBodyId, updateNoteId) {
+function renderTable(sectionKey, tableBodyId) {
   const tb = document.getElementById(tableBodyId);
   if (!tb) return;
-  
   const data = marketData[sectionKey] || [];
   
-  tb.innerHTML = data.map((item, index) => {
+  tb.innerHTML = data.map((item) => {
     let rowHtml = `<tr>`;
     if (item.buy !== undefined && item.sell !== undefined) {
       const statusClass = item.status === "up" ? "badge-up" : item.status === "down" ? "badge-down" : "badge-stable";
-      rowHtml += `
-        <td>${item.name}</td>
-        <td>${item.buy}</td>
-        <td>${item.sell}</td>
-        <td><span class="${statusClass}">${item.statusText || "مستقر"}</span></td>`;
+      rowHtml += `<td>${item.name}</td><td>${item.buy}</td><td>${item.sell}</td><td><span class="${statusClass}">${item.statusText || "مستقر"}</span></td>`;
     } else if (item.farm !== undefined && item.consumer !== undefined) {
-      rowHtml += `
-        <td>${item.name}</td>
-        <td>${item.farm}</td>
-        <td>${item.consumer}</td>
-        <td>${item.unit}</td>`;
+      rowHtml += `<td>${item.name}</td><td>${item.farm}</td><td>${item.consumer}</td><td>${item.unit}</td>`;
     } else {
-      rowHtml += `
-        <td>${item.name}</td>
-        <td>${item.price}</td>
-        <td>${item.unit}</td>`;
+      rowHtml += `<td>${item.name}</td><td>${item.price}</td><td>${item.unit}</td>`;
     }
     rowHtml += `</tr>`;
     return rowHtml;
@@ -203,23 +189,23 @@ function renderTable(sectionKey, tableBodyId, updateNoteId) {
 }
 
 function renderAllTables() {
-  renderTable('gold', 'goldTableBody', 'goldUpdateNote');
-  renderTable('currency', 'currencyTableBody', 'currencyUpdateNote');
-  renderTable('poultry', 'poultryTableBody', 'poultryUpdateNote');
-  renderTable('meat', 'meatTableBody', 'meatUpdateNote');
-  renderTable('fish', 'fishTableBody', 'fishUpdateNote');
-  renderTable('veggies', 'veggiesTableBody', 'veggiesUpdateNote');
-  renderTable('fruits', 'fruitsTableBody', 'fruitsUpdateNote');
-  renderTable('groceries', 'groceriesTableBody', 'groceriesUpdateNote');
-  renderTable('building', 'buildingTableBody', 'buildingUpdateNote');
-  renderTable('feeds', 'feedsTableBody', 'feedsUpdateNote');
-  renderTable('medicine', 'medicineTableBody', 'medicineUpdateNote');
-  renderTable('school', 'schoolTableBody', 'schoolUpdateNote');
-  renderTable('electronics', 'electronicsTableBody', 'electronicsUpdateNote');
-  renderTable('furniture', 'furnitureTableBody', 'furnitureUpdateNote');
-  renderTable('clothes', 'clothesTableBody', 'clothesUpdateNote');
-  renderTable('fuel', 'fuelTableBody', 'fuelUpdateNote');
-  renderTable('dairy', 'dairyTableBody', 'dairyUpdateNote');
+  renderTable('gold', 'goldTableBody');
+  renderTable('currency', 'currencyTableBody');
+  renderTable('poultry', 'poultryTableBody');
+  renderTable('meat', 'meatTableBody');
+  renderTable('fish', 'fishTableBody');
+  renderTable('veggies', 'veggiesTableBody');
+  renderTable('fruits', 'fruitsTableBody');
+  renderTable('groceries', 'groceriesTableBody');
+  renderTable('building', 'buildingTableBody');
+  renderTable('feeds', 'feedsTableBody');
+  renderTable('medicine', 'medicineTableBody');
+  renderTable('school', 'schoolTableBody');
+  renderTable('electronics', 'electronicsTableBody');
+  renderTable('furniture', 'furnitureTableBody');
+  renderTable('clothes', 'clothesTableBody');
+  renderTable('fuel', 'fuelTableBody');
+  renderTable('dairy', 'dairyTableBody');
 }
 
 /* ===== المؤشرات ===== */
@@ -348,10 +334,10 @@ function updateClock() {
   el.textContent = `${String(cairo.getHours()).padStart(2,"0")}:${String(cairo.getMinutes()).padStart(2,"0")}:${String(cairo.getSeconds()).padStart(2,"0")}`;
 }
 
-/* ===== تسجيل الدخول (الاختياري) ===== */
+/* ===== تسجيل الدخول ===== */
 function openAuthModal() {
   const user = localStorage.getItem(USER_KEY);
-  if (user) { showToast(`أهلاً ${JSON.parse(user).name}! أنت مسجل بالفعل.`); return; }
+  if (user) { showToast(`أهلاً ${JSON.parse(user).name}!`); return; }
   document.getElementById("authModal").classList.add("open");
 }
 function closeAuthModal() { document.getElementById("authModal").classList.remove("open"); }
@@ -360,22 +346,20 @@ function doLogin() {
   const email = document.getElementById("authEmail").value.trim();
   const pass = document.getElementById("authPassword").value;
   const msg = document.getElementById("authMessage");
-  if (!name || !email || !pass) { msg.textContent = "❌ املأ كل الحقول"; msg.style.color = "#c62828"; return; }
+  if (!name || !email || !pass) { msg.textContent = "❌ املأ كل الحقول"; return; }
   const users = getUsers();
   users.push({ name, email, date: new Date().toLocaleString("ar-EG") });
   saveUsers(users);
   localStorage.setItem(USER_KEY, JSON.stringify({ name, email }));
   msg.textContent = `✅ أهلاً ${name}!`;
-  msg.style.color = "#2e7d32";
   document.getElementById("loginBtn").textContent = `👤 ${name}`;
   setTimeout(() => { closeAuthModal(); showToast(`أهلاً ${name}!`); }, 1000);
 }
 function doRegister() {
   const name = document.getElementById("authName").value.trim();
   const msg = document.getElementById("authMessage");
-  if (!name) { msg.textContent = "❌ اكتب اسمك"; msg.style.color = "#c62828"; return; }
-  msg.textContent = `✅ كمل بياناتك واضغط دخول يا ${name}`;
-  msg.style.color = "#2e7d32";
+  if (!name) { msg.textContent = "❌ اكتب اسمك"; return; }
+  msg.textContent = `✅ كمل بياناتك`;
 }
 
 /* ===== التواصل ===== */
@@ -385,22 +369,17 @@ function sendMessage() {
   const msg = document.getElementById("contactMessage").value.trim();
   const status = document.getElementById("contactStatus");
   let sent = parseInt(localStorage.getItem(CONTACT_KEY) || "0");
-  if (sent >= 3) { status.textContent = "⚠️ وصلت للحد الأقصى (3 رسائل)."; status.style.color = "#c62828"; return; }
-  if (!name || !email || !msg) { status.textContent = "❌ املأ كل الحقول"; status.style.color = "#c62828"; return; }
+  if (sent >= 3) { status.textContent = "⚠️ وصلت للحد الأقصى."; return; }
+  if (!name || !email || !msg) { status.textContent = "❌ املأ كل الحقول"; return; }
   sent++;
   localStorage.setItem(CONTACT_KEY, sent);
-  const remaining = 3 - sent;
-  status.textContent = `✅ تم إرسال رسالتك! متبقي لك ${remaining} رسالة`;
-  status.style.color = "#2e7d32";
+  status.textContent = `✅ تم إرسال رسالتك! متبقي ${3 - sent}`;
   document.getElementById("contactName").value = "";
   document.getElementById("contactEmail").value = "";
   document.getElementById("contactMessage").value = "";
-  if (remaining === 0) {
-    setTimeout(() => { status.textContent = "⚠️ انتهت رسائلك الـ 3."; status.style.color = "#c62828"; }, 3000);
-  }
 }
 
-/* ===== طلب الانضمام للفريق ===== */
+/* ===== طلب الفريق ===== */
 function submitTeamRequest() {
   const name = document.getElementById("teamName")?.value.trim();
   const email = document.getElementById("teamEmail")?.value.trim();
@@ -408,19 +387,11 @@ function submitTeamRequest() {
   const msg = document.getElementById("teamMessage")?.value.trim();
   const status = document.getElementById("teamStatus");
   if (!status) return;
-
-  if (!name || !email || !role) {
-    status.textContent = "❌ املأ الحقول الأساسية";
-    status.style.color = "#c62828";
-    return;
-  }
-
+  if (!name || !email || !role) { status.textContent = "❌ املأ الحقول الأساسية"; return; }
   const requests = JSON.parse(localStorage.getItem(TEAM_KEY) || "[]");
   requests.push({ name, email, role, msg, date: new Date().toLocaleString("ar-EG") });
   localStorage.setItem(TEAM_KEY, JSON.stringify(requests));
-
   status.textContent = "✅ تم إرسال طلبك!";
-  status.style.color = "#2e7d32";
   document.getElementById("teamName").value = "";
   document.getElementById("teamEmail").value = "";
   document.getElementById("teamRole").value = "";
@@ -433,46 +404,36 @@ function adminLogin() {
   const status = document.getElementById("adminStatus");
   if (pass === ADMIN_PASS) {
     status.textContent = "✅ مرحباً بك يا حازم!";
-    status.style.color = "#2e7d32";
     localStorage.setItem("egyos_admin_logged", "true");
-    
     document.getElementById("adminData").style.display = "block";
     document.getElementById("adminLoginForm").style.display = "none";
     
-    // تحميل البيانات في اللوحة
+    // تحميل المستخدمين
     const users = getUsers();
     const tb = document.getElementById("adminUsersTable");
-    if (users.length === 0) {
-      tb.innerHTML = `<tr><td colspan="4" style="text-align:center;">لا يوجد مستخدمون بعد</td></tr>`;
-    } else {
-      tb.innerHTML = users.map((u, i) => `<tr><td>${i+1}</td><td>${u.name}</td><td>${u.email}</td><td>${u.date}</td></tr>`).join("");
-    }
+    tb.innerHTML = users.length === 0 ? `<tr><td colspan="4" style="text-align:center;">لا يوجد مستخدمون بعد</td></tr>` : users.map((u, i) => `<tr><td>${i+1}</td><td>${u.name}</td><td>${u.email}</td><td>${u.date}</td></tr>`).join("");
 
+    // تحميل طلبات الفريق
     const requests = JSON.parse(localStorage.getItem(TEAM_KEY) || "[]");
     const teamTb = document.getElementById("adminTeamTable");
-    if (requests.length === 0) {
-      teamTb.innerHTML = `<tr><td colspan="4" style="text-align:center;">لا توجد طلبات انضمام بعد</td></tr>`;
-    } else {
-      teamTb.innerHTML = requests.map((r, i) => `<tr><td>${i+1}</td><td>${r.name}</td><td>${r.email}</td><td>${r.role}</td></tr>`).join("");
-    }
+    teamTb.innerHTML = requests.length === 0 ? `<tr><td colspan="4" style="text-align:center;">لا توجد طلبات انضمام بعد</td></tr>` : requests.map((r, i) => `<tr><td>${i+1}</td><td>${r.name}</td><td>${r.email}</td><td>${r.role}</td></tr>`).join("");
 
     // تحميل حالة الشريط والعداد والصيانة
-    const marqueeInput = document.getElementById("adminMarqueeInput");
-    if (marqueeInput) marqueeInput.value = localStorage.getItem(MARQUEE_KEY) || "";
+    document.getElementById("adminMarqueeInput").value = localStorage.getItem(MARQUEE_KEY) || "";
     updateVisitors();
+    applyMarquee();
     
     const maintBtn = document.getElementById("maintenanceToggleBtn");
     const maintStatus = document.getElementById("maintenanceStatus");
     if (localStorage.getItem(MAINTENANCE_KEY) === "true") {
-      if (maintBtn) { maintBtn.textContent = "إيقاف وضع الصيانة"; maintBtn.style.background = "#059669"; }
-      if (maintStatus) { maintStatus.textContent = "الموقع في وضع الصيانة الآن."; maintStatus.style.color = "#dc2626"; }
+      maintBtn.textContent = "إيقاف وضع الصيانة"; maintBtn.style.background = "#059669";
+      maintStatus.textContent = "الموقع في وضع الصيانة الآن."; maintStatus.style.color = "#dc2626";
     } else {
-      if (maintBtn) { maintBtn.textContent = "تفعيل وضع الصيانة"; maintBtn.style.background = "#dc2626"; }
-      if (maintStatus) { maintStatus.textContent = "الموقع شغال حالياً."; maintStatus.style.color = "#059669"; }
+      maintBtn.textContent = "تفعيل وضع الصيانة"; maintBtn.style.background = "#dc2626";
+      maintStatus.textContent = "الموقع شغال حالياً."; maintStatus.style.color = "#059669";
     }
   } else {
     status.textContent = "❌ كلمة المرور غلط";
-    status.style.color = "#c62828";
     document.getElementById("adminData").style.display = "none";
     localStorage.setItem("egyos_admin_logged", "false");
   }
@@ -493,7 +454,6 @@ function adminManagePrices() {
   data.forEach((item, index) => {
     html += `<tr>`;
     html += `<td><input type="text" id="edit_name_${index}" value="${item.name || ''}" style="width:100%; padding:5px; border:1px solid #ccc;" /></td>`;
-    
     if (item.buy !== undefined) {
       html += `<td><input type="text" id="edit_buy_${index}" value="${item.buy}" style="width:100%; padding:5px; border:1px solid #ccc;" /></td>`;
       html += `<td><input type="text" id="edit_sell_${index}" value="${item.sell}" style="width:100%; padding:5px; border:1px solid #ccc;" /></td>`;
@@ -507,11 +467,9 @@ function adminManagePrices() {
       html += `<td></td>`;
       html += `<td><input type="text" id="edit_unit_${index}" value="${item.unit || ''}" style="width:100%; padding:5px; border:1px solid #ccc;" /></td>`;
     }
-    
     html += `<td><button onclick="deletePriceItem('${section}', ${index})" style="background:red; color:white; padding:5px 10px; border:none; cursor:pointer;">حذف</button></td>`;
     html += `</tr>`;
   });
-  
   html += `</table>`;
   html += `<button onclick="saveSectionPrices('${section}')" style="margin-top:10px; padding:10px 20px; background:green; color:white; border:none; cursor:pointer; font-weight:bold;">حفظ التعديلات</button>`;
   
@@ -521,12 +479,10 @@ function adminManagePrices() {
 function saveSectionPrices(section) {
   const data = marketData[section];
   const items = [];
-  
   for (let i = 0; i < data.length; i++) {
     const name = document.getElementById(`edit_name_${i}`)?.value;
     if (name === undefined) continue;
     let item = { name };
-    
     if (data[i].buy !== undefined) {
       item.buy = document.getElementById(`edit_buy_${i}`)?.value;
       item.sell = document.getElementById(`edit_sell_${i}`)?.value;
@@ -542,7 +498,6 @@ function saveSectionPrices(section) {
     }
     items.push(item);
   }
-  
   marketData[section] = items;
   saveData();
   renderAllTables();
@@ -563,7 +518,6 @@ function addNewItem() {
   const section = document.getElementById("adminPriceSection").value;
   const name = prompt("اسم العنصر الجديد:");
   if (!name) return;
-  
   let newItem = { name };
   if (section === 'gold' || section === 'currency') {
     newItem.buy = prompt("سعر الشراء:") || "0";
@@ -573,12 +527,11 @@ function addNewItem() {
   } else if (section === 'poultry') {
     newItem.farm = prompt("سعر المزرعة:") || "0";
     newItem.consumer = prompt("سعر المستهلك:") || "0";
-    newItem.unit = prompt("الوحدة (كيلو/قطعة...):") || "كيلو";
+    newItem.unit = prompt("الوحدة:") || "كيلو";
   } else {
     newItem.price = prompt("السعر:") || "0";
-    newItem.unit = prompt("الوحدة (كيلو/طن...):") || "كيلو";
+    newItem.unit = prompt("الوحدة:") || "كيلو";
   }
-  
   if (!marketData[section]) marketData[section] = [];
   marketData[section].push(newItem);
   saveData();
@@ -612,7 +565,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSites(egyosSites);
   checkMaintenance();
   applyMarquee();
-  
   updateClock();
   setInterval(updateClock, 1000);
   updateVisitors();
@@ -629,16 +581,11 @@ document.addEventListener("DOMContentLoaded", () => {
     switchSite(last);
   }
 
-  setTimeout(() => {
-    if (user) showToast(`أهلاً بعودتك يا ${JSON.parse(user).name}! 🇪🇬`);
-  }, 1500);
-
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "k") { e.preventDefault(); document.getElementById("globalSearch")?.focus(); }
     if (e.key === "Escape") {
       document.getElementById("authModal")?.classList.remove("open");
     }
-    
     if (e.key.length === 1 && !isNaN(e.key)) {
       typedCode += e.key;
       if (typedCode.length > SECRET_CODE.length) typedCode = typedCode.slice(-SECRET_CODE.length);
@@ -650,5 +597,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  console.log("%c🇪🇬 EGYOS v9.0 — جاهز!", "color:#d4af37;font-size:16px;font-weight:bold;");
+  console.log("%c🇪🇬 EGYOS v10.0 — جاهز!", "color:#d4af37;font-size:16px;font-weight:bold;");
 });
